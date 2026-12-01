@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { content, COUNTRY_ORDER, LINKEDIN, LETRICIA, SHOW_IMAGES } from './content.mjs';
+import { content, COUNTRY_ORDER, LINKEDIN, LETRICIA, SHOW_IMAGES, INDEXABLE } from './content.mjs';
 import { buildMapSvg } from './map.mjs';
 
 const require = createRequire(import.meta.url);
@@ -71,7 +71,7 @@ function page(c, other) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.meta.title)}</title>
 <meta name="description" content="${esc(c.meta.description)}">
-<link rel="canonical" href="${SITE}${c.path}">
+${INDEXABLE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${SITE}${c.path}">
 <link rel="alternate" hreflang="en" href="${SITE}/">
 <link rel="alternate" hreflang="pt-BR" href="${SITE}/pt/">
 <link rel="alternate" hreflang="x-default" href="${SITE}/">
