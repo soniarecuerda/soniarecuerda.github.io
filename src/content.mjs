@@ -7,6 +7,9 @@ export const LETRICIA = 'https://letricia.com.br';
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
 export const SHOW_IMAGES = { letricia: false, photo: false };
 
+// false = search engines are asked not to index the site (noindex). Set to true when Sònia wants it public on Google.
+export const INDEXABLE = false;
+
 // Order of the countries in the map buttons (most recent first).
 export const COUNTRY_ORDER = ['burkina', 'mozambique', 'france', 'colombia', 'brazil', 'spain', 'portugal', 'chile'];
 
