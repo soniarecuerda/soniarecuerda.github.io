@@ -1,0 +1,16 @@
+{
+  "name": "soniarecuerda-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds the static pages of soniarecuerda.github.io (EN and PT).",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5",
+    "@fontsource/space-grotesk": "^5",
+    "d3-geo": "^3",
+    "topojson-client": "^3",
+    "world-atlas": "^2"
+  }
+}
