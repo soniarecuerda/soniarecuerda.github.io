@@ -4,6 +4,9 @@
 export const LINKEDIN = 'https://www.linkedin.com/in/sonia-recuerda/';
 export const LETRICIA = 'https://letricia.com.br';
 
+// Web3Forms access key: public by design, it only forwards form messages to Sònia's inbox without showing her address.
+export const WEB3FORMS_KEY = '7bbadd68-24bd-437d-a198-33f8a691511a';
+
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
 export const SHOW_IMAGES = { letricia: false, photo: false };
 
@@ -222,8 +225,19 @@ export const content = {
     contact: {
       label: 'Contact',
       title: "Let's work together",
-      text: "Send me a message on LinkedIn and I'll get back to you within two working days.",
-      linkedin: 'Message me on LinkedIn',
+      text: "Tell me what your team needs and I'll get back to you within two working days.",
+      linkedin: 'LinkedIn',
+      formTitle: 'Contact form',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      submit: 'Send message',
+      sending: 'Sending…',
+      success: 'Thank you, your message has been sent. I will reply within two working days.',
+      error: 'The message could not be sent. Please try again later or write to me on LinkedIn.',
+      invalid: 'Please fill in every field and check your email address.',
+      privacy: 'Messages are sent through Web3Forms. I only use your details to reply to you.',
+      subject: 'New message from soniarecuerda.github.io',
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',
@@ -439,8 +453,19 @@ export const content = {
     contact: {
       label: 'Contato',
       title: 'Vamos trabalhar juntos',
-      text: 'Me mande uma mensagem no LinkedIn e eu respondo em até dois dias úteis.',
-      linkedin: 'Falar comigo no LinkedIn',
+      text: 'Me conte do que a sua equipe precisa e eu respondo em até dois dias úteis.',
+      linkedin: 'LinkedIn',
+      formTitle: 'Formulário de contato',
+      name: 'Nome',
+      email: 'E-mail',
+      message: 'Mensagem',
+      submit: 'Enviar mensagem',
+      sending: 'Enviando…',
+      success: 'Obrigada, sua mensagem foi enviada. Respondo em até dois dias úteis.',
+      error: 'Não foi possível enviar a mensagem. Tente de novo mais tarde ou me escreva no LinkedIn.',
+      invalid: 'Preencha todos os campos e confira o seu e-mail.',
+      privacy: 'As mensagens são enviadas pelo Web3Forms. Uso seus dados apenas para responder.',
+      subject: 'Nova mensagem de soniarecuerda.github.io',
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',

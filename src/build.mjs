@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { content, COUNTRY_ORDER, LINKEDIN, LETRICIA, SHOW_IMAGES, INDEXABLE } from './content.mjs';
+import { content, COUNTRY_ORDER, LINKEDIN, LETRICIA, SHOW_IMAGES, INDEXABLE, WEB3FORMS_KEY } from './content.mjs';
 import { buildMapSvg } from './map.mjs';
 
 const require = createRequire(import.meta.url);
@@ -253,13 +253,37 @@ ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="container">
+    <div class="container contact__inner">
       <div class="contact__text">
         <p class="label">${esc(c.contact.label)}</p>
         <h2 class="display" id="contact-title">${esc(c.contact.title)}</h2>
         <p class="body">${esc(c.contact.text)}</p>
         <p><a class="btn btn--inverse" href="${LINKEDIN}" target="_blank" rel="noopener">${esc(c.contact.linkedin)}</a></p>
       </div>
+      <form class="contact__form" action="https://api.web3forms.com/submit" method="POST" aria-label="${esc(c.contact.formTitle)}" novalidate
+        data-sending="${esc(c.contact.sending)}" data-success="${esc(c.contact.success)}" data-error="${esc(c.contact.error)}" data-invalid="${esc(c.contact.invalid)}">
+        <input type="hidden" name="access_key" value="${WEB3FORMS_KEY}">
+        <input type="hidden" name="subject" value="${esc(c.contact.subject)}">
+        <input type="hidden" name="from_name" value="soniarecuerda.github.io">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="field">
+          <label class="label" for="cf-name">${esc(c.contact.name)}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="label" for="cf-email">${esc(c.contact.email)}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="label" for="cf-message">${esc(c.contact.message)}</label>
+          <textarea id="cf-message" name="message" rows="6" required></textarea>
+        </div>
+        <div class="contact__submit">
+          <button class="btn btn--inverse" type="submit">${esc(c.contact.submit)}</button>
+          <p class="contact__status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="contact__note">${esc(c.contact.privacy)}</p>
+      </form>
     </div>
   </section>
 </main>
