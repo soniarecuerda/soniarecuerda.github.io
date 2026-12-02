@@ -595,10 +595,24 @@ a {
   align-items: center;
   gap: 12px 20px;
 }
+.contact__status {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+.contact__status:empty {
+  display: none;
+}
+.contact__status[data-state='error'] {
+  font-weight: 500;
+}
 .contact__note {
   font-size: 14px;
   line-height: 1.5;
   opacity: 0.85;
+}
+.contact__form button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
 }
 .contact :focus-visible {
   outline-color: var(--paper);

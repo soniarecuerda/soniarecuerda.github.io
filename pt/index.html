@@ -258,13 +258,37 @@
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="container">
+    <div class="container contact__inner">
       <div class="contact__text">
         <p class="label">Contato</p>
         <h2 class="display" id="contact-title">Vamos trabalhar juntos</h2>
-        <p class="body">Me mande uma mensagem no LinkedIn e eu respondo em até dois dias úteis.</p>
-        <p><a class="btn btn--inverse" href="https://www.linkedin.com/in/sonia-recuerda/" target="_blank" rel="noopener">Falar comigo no LinkedIn</a></p>
+        <p class="body">Me conte do que a sua equipe precisa e eu respondo em até dois dias úteis.</p>
+        <p><a class="btn btn--inverse" href="https://www.linkedin.com/in/sonia-recuerda/" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
+      <form class="contact__form" action="https://api.web3forms.com/submit" method="POST" aria-label="Formulário de contato" novalidate
+        data-sending="Enviando…" data-success="Obrigada, sua mensagem foi enviada. Respondo em até dois dias úteis." data-error="Não foi possível enviar a mensagem. Tente de novo mais tarde ou me escreva no LinkedIn." data-invalid="Preencha todos os campos e confira o seu e-mail.">
+        <input type="hidden" name="access_key" value="7bbadd68-24bd-437d-a198-33f8a691511a">
+        <input type="hidden" name="subject" value="Nova mensagem de soniarecuerda.github.io">
+        <input type="hidden" name="from_name" value="soniarecuerda.github.io">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="field">
+          <label class="label" for="cf-name">Nome</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="label" for="cf-email">E-mail</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="label" for="cf-message">Mensagem</label>
+          <textarea id="cf-message" name="message" rows="6" required></textarea>
+        </div>
+        <div class="contact__submit">
+          <button class="btn btn--inverse" type="submit">Enviar mensagem</button>
+          <p class="contact__status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="contact__note">As mensagens são enviadas pelo Web3Forms. Uso seus dados apenas para responder.</p>
+      </form>
     </div>
   </section>
 </main>

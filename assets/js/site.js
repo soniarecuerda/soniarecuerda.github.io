@@ -62,30 +62,62 @@
     });
   }
 
-  // ---------- contact form (opens the visitor's email app) ----------
+  // ---------- contact form (sent through Web3Forms; Sònia's address is never in the page) ----------
   var form = document.querySelector('.contact__form');
   if (form) {
+    var status = form.querySelector('.contact__status');
+    var button = form.querySelector('button[type="submit"]');
+    var fields = form.querySelectorAll('input[required], textarea[required]');
+    var setStatus = function (text, state) {
+      status.textContent = text;
+      status.setAttribute('data-state', state || '');
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var valid = true;
-      form.querySelectorAll('input, textarea').forEach(function (el) {
+      var firstInvalid = null;
+      fields.forEach(function (el) {
         var ok = el.checkValidity() && el.value.trim() !== '';
         el.setAttribute('aria-invalid', ok ? 'false' : 'true');
-        if (!ok && valid) {
-          el.focus();
-          valid = false;
-        }
+        if (!ok && !firstInvalid) firstInvalid = el;
       });
-      if (!valid) return;
-      var name = form.elements.name.value.trim();
-      var email = form.elements.email.value.trim();
-      var message = form.elements.message.value.trim();
-      var body = message + '\n\n— ' + name + ' (' + email + ')';
-      var href =
-        'mailto:' + form.dataset.mailto +
-        '?subject=' + encodeURIComponent(form.dataset.subject + ': ' + name) +
-        '&body=' + encodeURIComponent(body);
-      window.location.href = href;
+      if (firstInvalid) {
+        setStatus(form.dataset.invalid, 'error');
+        firstInvalid.focus();
+        return;
+      }
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) {
+        data[key] = typeof value === 'string' ? value.trim() : value;
+      });
+
+      button.disabled = true;
+      setStatus(form.dataset.sending, 'sending');
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return { success: false }; });
+        })
+        .then(function (json) {
+          if (json && json.success) {
+            form.reset();
+            fields.forEach(function (el) { el.removeAttribute('aria-invalid'); });
+            setStatus(form.dataset.success, 'success');
+          } else {
+            setStatus(form.dataset.error, 'error');
+          }
+        })
+        .catch(function () {
+          setStatus(form.dataset.error, 'error');
+        })
+        .then(function () {
+          button.disabled = false;
+        });
     });
   }
 })();
