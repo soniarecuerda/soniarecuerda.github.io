@@ -195,7 +195,8 @@ ${L.bullets.map((b) => `            <li>${esc(b)}</li>`).join('\n')}
         <div class="project__details section__body">
           <p class="h3">${esc(A.lead)}</p>
           <p class="body muted">${esc(A.text)}</p>
-        </div>
+${A.demo ? `          <p><a class="btn btn--secondary" href="${root}demo/onboarding/${isPt ? '?lang=pt' : ''}">${esc(A.demo)}</a></p>
+` : ''}        </div>
       </article>
     </div>
   </section>
