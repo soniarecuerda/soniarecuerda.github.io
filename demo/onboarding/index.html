@@ -51,6 +51,9 @@
   .task { border-left: 4px solid var(--blue); padding: 6px 12px; font-size: 15px; }
   .task__due { color: var(--muted); font-size: 13px; }
   .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; margin: 0; }
+  .real { margin-top: 48px; }
+  .real img { width: 100%; height: auto; display: block; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; background: #f4f4f4; }
+  .real figcaption { margin-top: 8px; }
   .why { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   @media (max-width: 760px) { .why { grid-template-columns: 1fr; } }
   .why div { border-top: 2px solid var(--ink); padding-top: 12px; }
@@ -116,6 +119,14 @@
       <div><strong data-t="w2t">Runs only once</strong><span class="body muted" data-t="w2">The filter skips records already processed, so nobody gets the welcome twice. Try Status “Welcome sent”.</span></div>
       <div><strong data-t="w3t">Traceable</strong><span class="body muted" data-t="w3">The record keeps when the email went out and links to the task, so anyone can check where each person is.</span></div>
     </div>
+    <figure class="real">
+      <h2 data-t="realTitle">The real scenario in Make</h2>
+      <picture>
+        <source srcset="img/make-scenario.webp" type="image/webp">
+        <img src="img/make-scenario.png" width="1568" height="426" loading="lazy" alt="Make scenario: Airtable watch records, filter for new records only, Gmail send an email, Asana create a task, Airtable update a record" data-t-alt="realAlt">
+      </picture>
+      <figcaption class="note" data-t="realCap">Screenshot of the scenario as built in Make, run with test records. The interactive version above follows the same steps.</figcaption>
+    </figure>
     <p class="note" data-t="foot">Built by Sònia Recuerda with Airtable, Make, Gmail and Asana, on test data. This page reproduces the scenario's logic for demonstration.</p>
   </div>
 </main>
@@ -136,6 +147,9 @@
       w1t: 'Nenhum passo esquecido', w1: 'Cada nova contratação recebe as mesmas boas-vindas e a mesma tarefa de onboarding, no prazo.',
       w2t: 'Roda uma só vez', w2: 'O filtro ignora registros já processados, para ninguém receber as boas-vindas duas vezes. Teste o Status “Welcome sent”.',
       w3t: 'Rastreável', w3: 'O registro guarda quando o e-mail saiu e o link da tarefa, para qualquer pessoa ver em que ponto cada um está.',
+      realTitle: 'O cenário real no Make',
+      realCap: 'Captura do cenário tal como foi montado no Make, executado com registros de teste. A versão interativa acima segue os mesmos passos.',
+      realAlt: 'Cenário no Make: Airtable observa registros, filtro só para registros novos, Gmail envia um e-mail, Asana cria uma tarefa, Airtable atualiza o registro',
       foot: 'Feito por Sònia Recuerda com Airtable, Make, Gmail e Asana, com dados de teste. Esta página reproduz a lógica do cenário para demonstração.',
       mailSubject: 'Boas-vindas à equipe, {first}!', mailBody: 'Olá, {first}!<br><br>Que bom ter você como {role}. Seu primeiro dia é {date}. Antes disso, você vai receber o plano de onboarding e o acesso às ferramentas.<br><br>Até breve,<br>Equipe de Pessoas',
       taskName: 'Onboarding: {name}', taskDue: 'Prazo: {date}', taskNotes: 'Checklist: contrato, acessos, apresentação à equipe, primeira reunião de acompanhamento.',
@@ -159,6 +173,7 @@
   if (lang === 'pt') {
     document.documentElement.lang = 'pt-BR';
     document.querySelectorAll('[data-t]').forEach(function (el) { var v = T.pt[el.getAttribute('data-t')]; if (v) el.textContent = v; });
+    document.querySelectorAll('[data-t-alt]').forEach(function (el) { var v = T.pt[el.getAttribute('data-t-alt')]; if (v) el.alt = v; });
     document.getElementById('lang').textContent = T.pt.langLink;
     document.getElementById('lang').href = '?lang=en';
     document.getElementById('back').href = '../../pt/';
