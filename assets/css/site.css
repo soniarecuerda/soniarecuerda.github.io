@@ -482,6 +482,18 @@ a {
   padding: 24px 0 32px;
   border-top: 1px solid var(--line);
 }
+.exp__link {
+  margin-top: 12px;
+  font-weight: 500;
+}
+.exp__link a {
+  color: var(--blue);
+  text-underline-offset: 4px;
+}
+.exp__link a:hover {
+  color: var(--blue-dark);
+}
+
 .exp__meta {
   padding-top: 0.45em;
 }
