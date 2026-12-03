@@ -53,7 +53,8 @@ function page(c, other) {
   const m = c.map;
   const svg = buildMapSvg({ title: m.svgTitle, desc: m.svgDesc });
   const mapData = {};
-  for (const k of COUNTRY_ORDER) mapData[k] = m.countries[k];
+  const CASE_SLUGS = { burkina: 'burkina-faso', mozambique: 'mozambique', france: 'france', colombia: 'colombia', brazil: 'brazil', spain: 'spain' };
+  for (const k of COUNTRY_ORDER) mapData[k] = { ...m.countries[k], url: CASE_SLUGS[k] ? `${root}cases/${CASE_SLUGS[k]}/` : null };
   const nav = [
     ['services', c.nav.services],
     ['work', c.nav.work],
@@ -130,6 +131,7 @@ ${nav.map(([id, t]) => `          <li><a class="label" href="#${id}">${esc(t)}</
             <p class="label label--blue map__card-meta" data-card-meta></p>
             <p class="h3 map__card-title" data-card-title>${esc(m.defaultTitle)}</p>
             <p class="body muted map__card-text" data-card-text>${esc(m.defaultText)}</p>
+            <p class="map__card-link" data-card-link hidden><a href="#">${esc(m.caseLabel)} →</a></p>
           </div>
         </div>
         <ul class="map__list" aria-label="${esc(m.listLabel)}">
@@ -215,7 +217,7 @@ ${c.experience.items
           <div class="exp__role">
             <h3 class="h3">${esc(e.role)}</h3>
             <p class="body muted">${esc(e.text)}</p>
-${e.caseLink ? `            <p class="exp__link"><a href="${root}${e.caseLink.href}">${esc(e.caseLink.label)} →</a></p>\n` : ''}          </div>
+${e.caseLink ? `            <p class="exp__link"><a href="${root}${e.caseLink.href}">${esc(c.experience.caseLabel)} →</a></p>\n` : ''}          </div>
         </li>`,
   )
   .join('\n')}

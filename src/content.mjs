@@ -51,9 +51,10 @@ export const content = {
       svgDesc:
         'Highlighted: Burkina Faso, Mozambique, France, Colombia, Brazil, Spain, Portugal and Chile. A dot marks Belo Horizonte, Brazil.',
       listLabel: 'Choose a country',
+      caseLabel: 'Read the case',
       defaultTitle: 'Eight countries, four working languages',
       defaultText:
-        'From community programmes in Mozambique and Burkina Faso to remote recruitment for a team in France. Hover over or tap a highlighted country.',
+        'From community programmes in Mozambique and Burkina Faso to remote recruitment for a team in France. Click a highlighted country to read the case.',
       countries: {
         burkina: {
           name: 'Burkina Faso',
@@ -162,42 +163,49 @@ export const content = {
       },
     },
     experience: {
+      caseLabel: 'Read the case',
       label: 'Experience',
       title: 'Where I have worked',
       items: [
         {
           meta: 'Burkina Faso · 2026',
+          caseLink: { href: 'cases/burkina-faso/' },
           role: 'Health promotion, community engagement and social work manager',
           text: 'International medical humanitarian organization. Led a team of 12 and a department working with four local partner associations, whose activities reached nearly 10,000 people in seven months. Ran a patient satisfaction survey and wrote the handover and annual planning documents.',
         },
         {
           meta: 'Mozambique · 2025',
+          caseLink: { href: 'cases/mozambique/' },
           role: 'Exit strategy and handover',
-          caseLink: { href: 'cases/mozambique/', label: 'Read the case' },
           text: 'International medical humanitarian organization. Managed a team of 39 people in three districts, led the emergency response for internally displaced people and the handover of 135 community health workers to the Ministry of Health.',
         },
         {
           meta: 'Remote · 2024–2025',
+          caseLink: { href: 'cases/france/' },
           role: 'Recruitment officer',
           text: 'Grassroots organization supporting displaced women in France. Recruited and onboarded 20–50 volunteers remotely, across time zones.',
         },
         {
           meta: 'France · 2023',
+          caseLink: { href: 'cases/france/' },
           role: 'Humanitarian worker',
           text: 'The same organization, in Calais and Grande-Synthe. Access to shelter, follow-up of protection cases and distributions.',
         },
         {
           meta: 'Colombia · 2023–2024',
+          caseLink: { href: 'cases/colombia/' },
           role: 'Assistant project and administration manager',
           text: "International development NGO. Project and administrative management of a women's economic autonomy project in Tumaco.",
         },
         {
           meta: 'Brazil · 2022–2023',
+          caseLink: { href: 'cases/brazil/' },
           role: 'Community engagement coordinator',
           text: 'NGO working in informal settlements. Participatory diagnostics with communities in Belo Horizonte.',
         },
         {
           meta: 'Spain · 2017–2021',
+          caseLink: { href: 'cases/spain/' },
           role: 'Social projects',
           text: 'Project director at Fundació Pere Tarrés, social projects coordinator at the Spanish Red Cross and community worker at a city council, in the Barcelona area.',
         },
@@ -281,9 +289,10 @@ export const content = {
       svgDesc:
         'Em destaque: Burkina Faso, Moçambique, França, Colômbia, Brasil, Espanha, Portugal e Chile. Um ponto marca Belo Horizonte, no Brasil.',
       listLabel: 'Escolha um país',
+      caseLabel: 'Ler o caso (em inglês)',
       defaultTitle: 'Oito países, quatro idiomas de trabalho',
       defaultText:
-        'De programas comunitários em Moçambique e Burkina Faso ao recrutamento remoto para uma equipe na França. Passe o mouse ou toque em um país destacado.',
+        'De programas comunitários em Moçambique e Burkina Faso ao recrutamento remoto para uma equipe na França. Clique em um país destacado para ler o caso.',
       countries: {
         burkina: {
           name: 'Burkina Faso',
@@ -392,42 +401,49 @@ export const content = {
       },
     },
     experience: {
+      caseLabel: 'Ler o caso (em inglês)',
       label: 'Experiência',
       title: 'Onde já trabalhei',
       items: [
         {
           meta: 'Burkina Faso · 2026',
+          caseLink: { href: 'cases/burkina-faso/' },
           role: 'Gerente de promoção da saúde, engajamento comunitário e serviço social',
           text: 'Organização humanitária médica internacional. Liderei uma equipe de 12 pessoas e um departamento que trabalhava com quatro associações locais parceiras, cujas atividades alcançaram quase 10.000 pessoas em sete meses. Conduzi uma pesquisa de satisfação de pacientes e redigi os documentos de passagem de função e de planejamento anual.',
         },
         {
           meta: 'Moçambique · 2025',
+          caseLink: { href: 'cases/mozambique/' },
           role: 'Estratégia de saída e transição',
-          caseLink: { href: 'cases/mozambique/', label: 'Ler o caso (em inglês)' },
           text: 'Organização humanitária médica internacional. Gerenciei uma equipe de 39 pessoas em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde.',
         },
         {
           meta: 'Remoto · 2024–2025',
+          caseLink: { href: 'cases/france/' },
           role: 'Responsável de recrutamento',
           text: 'Organização de base que apoia mulheres deslocadas na França. Recrutei e integrei de 20 a 50 voluntários à distância, em diferentes fusos horários.',
         },
         {
           meta: 'França · 2023',
+          caseLink: { href: 'cases/france/' },
           role: 'Trabalhadora humanitária',
           text: 'A mesma organização, em Calais e Grande-Synthe. Acesso a abrigos, acompanhamento de casos de proteção e distribuições.',
         },
         {
           meta: 'Colômbia · 2023–2024',
+          caseLink: { href: 'cases/colombia/' },
           role: 'Gerente assistente de projeto e administração',
           text: 'ONG internacional de desenvolvimento. Gestão de projeto e administração de um projeto de autonomia econômica das mulheres em Tumaco.',
         },
         {
           meta: 'Brasil · 2022–2023',
+          caseLink: { href: 'cases/brazil/' },
           role: 'Coordenadora de engajamento comunitário',
           text: 'ONG que atua em assentamentos informais. Diagnósticos participativos com comunidades em Belo Horizonte.',
         },
         {
           meta: 'Espanha · 2017–2021',
+          caseLink: { href: 'cases/spain/' },
           role: 'Projetos sociais',
           text: 'Diretora de projeto na Fundació Pere Tarrés, coordenadora de projetos sociais na Cruz Vermelha Espanhola e educadora social em uma prefeitura, na região de Barcelona.',
         },
