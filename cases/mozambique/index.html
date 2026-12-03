@@ -20,10 +20,6 @@
   .case__hero h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(40px, 5.6vw, 80px); line-height: .98; letter-spacing: -0.02em; max-width: 980px; }
   .k { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .k--blue { color: var(--blue); }
-  .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
-  .sample { min-height: 300px; border: 2px dashed var(--ink); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; background: #fbfaf7; }
-  .sample strong { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.2; }
-  .sample span { font-size: 15px; color: var(--muted); }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; padding: 72px 0; border-bottom: 1px solid var(--line); }
   .cols > div { display: flex; flex-direction: column; gap: 12px; }
   .route { padding: 72px 0; display: flex; flex-direction: column; gap: 32px; border-bottom: 1px solid var(--line); }
@@ -80,14 +76,6 @@
   <h1>How do you hand over a community health network without it falling apart?</h1>
 </section>
 
-<section aria-label="Work samples">
-  <p class="k">Work samples · anonymised</p>
-  <div class="samples">
-    <div class="sample"><strong>[Sample 1]</strong><span>e.g. the phased exit plan, names and places removed</span></div>
-    <div class="sample"><strong>[Sample 2]</strong><span>e.g. the indicator tracker in Excel, with figures blurred or illustrative</span></div>
-    <div class="sample"><strong>[Sample 3]</strong><span>e.g. a page of the training materials or the process documentation</span></div>
-  </div>
-</section>
 
 <section class="cols">
   <div><p class="k">Context</p><p>Northern Mozambique, 2025. An international medical NGO was closing its project, and the community health component had to pass to the Ministry of Health.</p></div>
@@ -148,7 +136,7 @@
   function show(i) {
     dots.forEach(function (d, k) { d.classList.toggle('is-done', k <= i); });
     btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    document.getElementById('d-k').textContent = 'Stop ' + (i + 1) + ' · month to confirm';
+    document.getElementById('d-k').textContent = 'Stop ' + (i + 1) + ' of ' + P.length;
     document.getElementById('d-title').textContent = P[i].title;
     document.getElementById('d-text').textContent = P[i].text;
   }

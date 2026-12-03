@@ -173,6 +173,7 @@ export const content = {
         {
           meta: 'Mozambique · 2025',
           role: 'Exit strategy and handover',
+          caseLink: { href: 'cases/mozambique/', label: 'Read the case' },
           text: 'International medical humanitarian organization. Managed a team of 39 people in three districts, led the emergency response for internally displaced people and the handover of 135 community health workers to the Ministry of Health.',
         },
         {
@@ -402,6 +403,7 @@ export const content = {
         {
           meta: 'Moçambique · 2025',
           role: 'Estratégia de saída e transição',
+          caseLink: { href: 'cases/mozambique/', label: 'Ler o caso (em inglês)' },
           text: 'Organização humanitária médica internacional. Gerenciei uma equipe de 39 pessoas em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde.',
         },
         {

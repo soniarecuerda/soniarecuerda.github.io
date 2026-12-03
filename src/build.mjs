@@ -215,7 +215,7 @@ ${c.experience.items
           <div class="exp__role">
             <h3 class="h3">${esc(e.role)}</h3>
             <p class="body muted">${esc(e.text)}</p>
-          </div>
+${e.caseLink ? `            <p class="exp__link"><a href="${root}${e.caseLink.href}">${esc(e.caseLink.label)} →</a></p>\n` : ''}          </div>
         </li>`,
   )
   .join('\n')}
