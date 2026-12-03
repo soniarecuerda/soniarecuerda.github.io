@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding automation · interactive demo · Sònia Recuerda</title>
+<meta name="description" content="Interactive demo of a no-code onboarding automation: Airtable, Make, Gmail and Asana. Practice project with test data.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<style>
+  .demo { padding: clamp(32px, 5vw, 72px) 0 var(--section-y); }
+  .demo__intro { max-width: 760px; margin-bottom: 40px; }
+  .demo__intro h1 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.02em; margin: 8px 0 16px; }
+  .demo__grid { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 860px) { .demo__grid { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .panel h2 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); margin: 0 0 16px; letter-spacing: -0.02em; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .field input, .field select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  .field input:focus, .field select:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .actions .btn { cursor: pointer; border: 0; }
+  .note { font-size: var(--fs-label); color: var(--muted); margin-top: 14px; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 24px; }
+  @media (max-width: 640px) { .flow { grid-template-columns: 1fr; } }
+  .step { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; background: #fff; transition: border-color .25s, background .25s, opacity .25s; min-height: 118px; }
+  .step__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 500; background: var(--paper); border: 1px solid var(--line); margin-bottom: 8px; }
+  .step__tool { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .step__what { font-size: 15px; line-height: 1.35; margin-top: 4px; }
+  .step.is-running { border-color: var(--blue); }
+  .step.is-done { border-color: var(--blue); background: #eef0ff; }
+  .step.is-done .step__n { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .step.is-stopped { opacity: .45; }
+  .step.is-blocked { border-color: #c0392b; background: #fbebeb; }
+  .outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .outputs { grid-template-columns: 1fr; } }
+  .out { border: 1px dashed var(--line); border-radius: 14px; padding: 16px; background: #fff; min-height: 120px; }
+  .out h3 { font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin: 0 0 10px; }
+  .out--wide { grid-column: 1 / -1; }
+  .empty { color: var(--muted); font-size: 15px; }
+  table.rec { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.rec th, table.rec td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.rec th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; background: #f9eeda; }
+  .pill--ok { background: #e5f4e4; }
+  .mail { font-size: 15px; line-height: 1.5; }
+  .mail__meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .task { border-left: 4px solid var(--blue); padding: 6px 12px; font-size: 15px; }
+  .task__due { color: var(--muted); font-size: 13px; }
+  .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; margin: 0; }
+  .why { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .why { grid-template-columns: 1fr; } }
+  .why div { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .why strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); margin-bottom: 6px; }
+  .back { display: inline-block; margin-bottom: 24px; color: var(--ink); }
+  .lang { float: right; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.08em; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div class="container">
+    <a class="back body" id="back" href="../../">← Sònia Recuerda</a>
+    <a class="lang" id="lang" href="?lang=pt">Português</a>
+
+    <div class="demo__intro">
+      <p class="label muted" data-t="label">Practice project · test data</p>
+      <h1 data-t="title">Onboarding automation, step by step</h1>
+      <p class="body muted" data-t="intro">When a new person is added to the HR base, a scenario in Make sends the welcome email, creates the onboarding task and updates the record. Nobody has to remember to do it. Add a test hire and watch each step run.</p>
+    </div>
+
+    <div class="demo__grid">
+      <form class="panel" id="form" autocomplete="off">
+        <h2 data-t="formTitle">1. Add a new hire in Airtable</h2>
+        <div class="field"><label for="name" data-t="fName">Full name</label><input id="name" required value="Ana Lima"></div>
+        <div class="field"><label for="role" data-t="fRole">Role</label><input id="role" required value="Volunteer coordinator"></div>
+        <div class="field"><label for="email" data-t="fEmail">Email</label><input id="email" type="email" required value="ana.lima@example.com"></div>
+        <div class="field"><label for="start" data-t="fStart">Start date</label><input id="start" type="date" required></div>
+        <div class="field"><label for="status" data-t="fStatus">Status</label>
+          <select id="status">
+            <option value="Pending" data-t="optPending">Pending (new record)</option>
+            <option value="Welcome sent" data-t="optSent">Welcome sent (already processed)</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="submit" id="run" data-t="run">Run the automation</button>
+          <button class="btn btn--secondary" type="button" id="reset" data-t="reset">Reset</button>
+        </div>
+        <p class="note" data-t="note">Everything runs in your browser with test data. No email is sent.</p>
+      </form>
+
+      <section aria-labelledby="flow-title">
+        <h2 class="sr" id="flow-title">Scenario</h2>
+        <ol class="flow" id="flow" style="list-style:none;padding:0;margin:0 0 24px">
+          <li class="step" data-step="1"><div class="step__n">1</div><div class="step__tool">Airtable</div><div class="step__what" data-t="s1">Watch new records</div></li>
+          <li class="step" data-step="2"><div class="step__n">2</div><div class="step__tool">Filter</div><div class="step__what" data-t="s2">Only if Status = Pending</div></li>
+          <li class="step" data-step="3"><div class="step__n">3</div><div class="step__tool">Gmail</div><div class="step__what" data-t="s3">Send the welcome email</div></li>
+          <li class="step" data-step="4"><div class="step__n">4</div><div class="step__tool">Asana</div><div class="step__what" data-t="s4">Create the onboarding task, due on the start date</div></li>
+          <li class="step" data-step="5"><div class="step__n">5</div><div class="step__tool">Airtable</div><div class="step__what" data-t="s5">Update the record: welcome sent + task link</div></li>
+        </ol>
+
+        <div class="outputs" aria-live="polite">
+          <div class="out out--wide"><h3 data-t="oRecord">Airtable record</h3><div id="oRecord"><p class="empty" data-t="waiting">Waiting for a run…</p></div></div>
+          <div class="out"><h3 data-t="oMail">Welcome email (Gmail)</h3><div id="oMail"><p class="empty" data-t="waiting">Waiting for a run…</p></div></div>
+          <div class="out"><h3 data-t="oTask">Onboarding task (Asana)</h3><div id="oTask"><p class="empty" data-t="waiting">Waiting for a run…</p></div></div>
+          <div class="out out--wide"><h3 data-t="oLog">Run log</h3><pre class="log" id="oLog"></pre></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="why">
+      <div><strong data-t="w1t">No step forgotten</strong><span class="body muted" data-t="w1">Every new hire gets the same welcome and the same onboarding task, on time.</span></div>
+      <div><strong data-t="w2t">Runs only once</strong><span class="body muted" data-t="w2">The filter skips records already processed, so nobody gets the welcome twice. Try Status “Welcome sent”.</span></div>
+      <div><strong data-t="w3t">Traceable</strong><span class="body muted" data-t="w3">The record keeps when the email went out and links to the task, so anyone can check where each person is.</span></div>
+    </div>
+    <p class="note" data-t="foot">Built by Sònia Recuerda with Airtable, Make, Gmail and Asana, on test data. This page reproduces the scenario's logic for demonstration.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var T = {
+    en: {},
+    pt: {
+      label: 'Projeto prático · dados de teste',
+      title: 'Automação de onboarding, passo a passo',
+      intro: 'Quando uma nova pessoa é registrada na base de RH, um cenário no Make envia o e-mail de boas-vindas, cria a tarefa de onboarding e atualiza o registro. Ninguém precisa lembrar de fazer isso. Adicione uma contratação de teste e veja cada passo funcionar.',
+      formTitle: '1. Adicione uma nova contratação no Airtable', fName: 'Nome completo', fRole: 'Cargo', fEmail: 'E-mail', fStart: 'Data de início', fStatus: 'Status',
+      optPending: 'Pending (registro novo)', optSent: 'Welcome sent (já processado)',
+      run: 'Rodar a automação', reset: 'Recomeçar', note: 'Tudo roda no seu navegador com dados de teste. Nenhum e-mail é enviado.',
+      s1: 'Observar novos registros', s2: 'Só se Status = Pending', s3: 'Enviar o e-mail de boas-vindas', s4: 'Criar a tarefa de onboarding, com prazo na data de início', s5: 'Atualizar o registro: boas-vindas enviadas + link da tarefa',
+      oRecord: 'Registro no Airtable', oMail: 'E-mail de boas-vindas (Gmail)', oTask: 'Tarefa de onboarding (Asana)', oLog: 'Registro da execução', waiting: 'Aguardando uma execução…',
+      w1t: 'Nenhum passo esquecido', w1: 'Cada nova contratação recebe as mesmas boas-vindas e a mesma tarefa de onboarding, no prazo.',
+      w2t: 'Roda uma só vez', w2: 'O filtro ignora registros já processados, para ninguém receber as boas-vindas duas vezes. Teste o Status “Welcome sent”.',
+      w3t: 'Rastreável', w3: 'O registro guarda quando o e-mail saiu e o link da tarefa, para qualquer pessoa ver em que ponto cada um está.',
+      foot: 'Feito por Sònia Recuerda com Airtable, Make, Gmail e Asana, com dados de teste. Esta página reproduz a lógica do cenário para demonstração.',
+      mailSubject: 'Boas-vindas à equipe, {first}!', mailBody: 'Olá, {first}!<br><br>Que bom ter você como {role}. Seu primeiro dia é {date}. Antes disso, você vai receber o plano de onboarding e o acesso às ferramentas.<br><br>Até breve,<br>Equipe de Pessoas',
+      taskName: 'Onboarding: {name}', taskDue: 'Prazo: {date}', taskNotes: 'Checklist: contrato, acessos, apresentação à equipe, primeira reunião de acompanhamento.',
+      logStart: 'Novo registro detectado: {name}', logFilterOk: 'Filtro: Status = Pending → continua', logFilterStop: 'Filtro: Status = “{status}” → para aqui. Nada é enviado de novo.',
+      logMail: 'Gmail: e-mail enviado para {email}', logTask: 'Asana: tarefa criada, prazo {date}', logUpdate: 'Airtable: Status → Welcome sent, data e link da tarefa salvos', logEnd: 'Concluído em 5 passos, sem nenhuma ação manual.',
+      back: '← Sònia Recuerda', langLink: 'English'
+    }
+  };
+  var EN = {
+    mailSubject: 'Welcome to the team, {first}!', mailBody: 'Hi {first},<br><br>We are glad to have you as {role}. Your first day is {date}. Before then you will receive the onboarding plan and access to our tools.<br><br>See you soon,<br>People team',
+    taskName: 'Onboarding: {name}', taskDue: 'Due {date}', taskNotes: 'Checklist: contract, accounts, team introduction, first check-in meeting.',
+    logStart: 'New record detected: {name}', logFilterOk: 'Filter: Status = Pending → continue', logFilterStop: 'Filter: Status = “{status}” → stop here. Nothing is sent again.',
+    logMail: 'Gmail: email sent to {email}', logTask: 'Asana: task created, due {date}', logUpdate: 'Airtable: Status → Welcome sent, timestamp and task link saved', logEnd: 'Done in 5 steps, with no manual action.'
+  };
+  var lang = new URLSearchParams(location.search).get('lang') === 'pt' ? 'pt' : 'en';
+  var L = lang === 'pt' ? T.pt : {};
+  function t(k) { return L[k] || EN[k] || ''; }
+  function fill(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  if (lang === 'pt') {
+    document.documentElement.lang = 'pt-BR';
+    document.querySelectorAll('[data-t]').forEach(function (el) { var v = T.pt[el.getAttribute('data-t')]; if (v) el.textContent = v; });
+    document.getElementById('lang').textContent = T.pt.langLink;
+    document.getElementById('lang').href = '?lang=en';
+    document.getElementById('back').href = '../../pt/';
+  }
+  var waitingHTML = '<p class="empty">' + esc(lang === 'pt' ? T.pt.waiting : 'Waiting for a run…') + '</p>';
+
+  var start = document.getElementById('start');
+  var d = new Date(); d.setDate(d.getDate() + 14); start.value = d.toISOString().slice(0, 10);
+
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var oRecord = document.getElementById('oRecord'), oMail = document.getElementById('oMail'), oTask = document.getElementById('oTask'), oLog = document.getElementById('oLog');
+  var runBtn = document.getElementById('run');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DELAY = reduced ? 50 : 700;
+  var timers = [];
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    return lang === 'pt' ? p[2] + '/' + p[1] + '/' + p[0] : new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function nowStamp() { var n = new Date(); return n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' }); }
+  function record(r) {
+    var H = lang === 'pt' ? ['Nome', 'Cargo', 'Início', 'Status', 'Boas-vindas em', 'Tarefa'] : ['Name', 'Role', 'Start', 'Status', 'Welcome sent at', 'Task'];
+    return '<table class="rec"><tr>' + H.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr><tr><td>' + esc(r.name) + '</td><td>' + esc(r.role) + '</td><td>' + esc(fmtDate(r.start)) + '</td><td><span class="pill' + (r.status === 'Welcome sent' ? ' pill--ok' : '') + '">' + esc(r.status) + '</span></td><td>' + esc(r.sentAt || '—') + '</td><td>' + (r.task ? '<a href="#oTask">' + esc(r.task) + '</a>' : '—') + '</td></tr></table>';
+  }
+  function log(line) { oLog.textContent += (oLog.textContent ? '\n' : '') + '› ' + line; }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    steps.forEach(function (s) { s.className = 'step'; });
+    oRecord.innerHTML = waitingHTML; oMail.innerHTML = waitingHTML; oTask.innerHTML = waitingHTML; oLog.textContent = '';
+    runBtn.disabled = false;
+  }
+  function at(i, fn) { timers.push(setTimeout(fn, DELAY * i)); }
+
+  document.getElementById('reset').addEventListener('click', reset);
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    reset(); runBtn.disabled = true;
+    var r = {
+      name: document.getElementById('name').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      start: start.value,
+      status: document.getElementById('status').value
+    };
+    var first = r.name.split(' ')[0];
+    var v = { name: r.name, first: first, role: r.role, email: r.email, date: fmtDate(r.start), status: r.status };
+
+    at(0, function () { steps[0].className = 'step is-running'; });
+    at(1, function () { steps[0].className = 'step is-done'; oRecord.innerHTML = record(r); log(fill(t('logStart'), v)); steps[1].className = 'step is-running'; });
+    if (r.status !== 'Pending') {
+      at(2, function () {
+        steps[1].className = 'step is-blocked'; steps.slice(2).forEach(function (s) { s.className = 'step is-stopped'; });
+        log(fill(t('logFilterStop'), v)); runBtn.disabled = false;
+      });
+      return;
+    }
+    at(2, function () { steps[1].className = 'step is-done'; log(t('logFilterOk')); steps[2].className = 'step is-running'; });
+    at(3, function () {
+      steps[2].className = 'step is-done';
+      oMail.innerHTML = '<div class="mail"><div class="mail__meta">' + (lang === 'pt' ? 'Para: ' : 'To: ') + esc(r.email) + '<br>' + (lang === 'pt' ? 'Assunto: ' : 'Subject: ') + esc(fill(t('mailSubject'), v)) + '</div>' + fill(t('mailBody'), { first: esc(first), role: esc(r.role), date: esc(v.date) }) + '</div>';
+      log(fill(t('logMail'), v)); steps[3].className = 'step is-running';
+    });
+    at(4, function () {
+      steps[3].className = 'step is-done';
+      oTask.innerHTML = '<div class="task"><strong>' + esc(fill(t('taskName'), v)) + '</strong><div class="task__due">' + esc(fill(t('taskDue'), v)) + '</div><p class="body muted" style="margin:6px 0 0;font-size:14px">' + esc(t('taskNotes')) + '</p></div>';
+      log(fill(t('logTask'), v)); steps[4].className = 'step is-running';
+    });
+    at(5, function () {
+      steps[4].className = 'step is-done';
+      r.status = 'Welcome sent'; r.sentAt = nowStamp(); r.task = fill(t('taskName'), v);
+      oRecord.innerHTML = record(r);
+      log(t('logUpdate')); log(t('logEnd')); runBtn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

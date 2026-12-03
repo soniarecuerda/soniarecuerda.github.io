@@ -158,6 +158,7 @@ export const content = {
         meta: 'Airtable · Make · Gmail · Asana · Test data · 2026',
         lead: 'A new hire added in Airtable triggers, through Make, a welcome email in Gmail, an onboarding task in Asana and a status update.',
         text: 'It builds on how I ran remote recruitment and onboarding for 20–50 volunteers. It runs on test data only.',
+        demo: 'Try the interactive demo',
       },
     },
     experience: {
@@ -386,6 +387,7 @@ export const content = {
         meta: 'Airtable · Make · Gmail · Asana · Dados de teste · 2026',
         lead: 'Uma nova contratação registrada no Airtable dispara, via Make, um e-mail de boas-vindas no Gmail, uma tarefa de onboarding no Asana e uma atualização de status.',
         text: 'Parte de como conduzi o recrutamento e o onboarding remotos de 20 a 50 voluntários. Funciona apenas com dados de teste.',
+        demo: 'Testar a demo interativa',
       },
     },
     experience: {
