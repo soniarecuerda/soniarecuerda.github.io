@@ -35,11 +35,20 @@
     var textEl = map.querySelector('[data-card-text]');
     var paths = map.querySelectorAll('.map__country');
     var chips = map.querySelectorAll('.chip');
+    var linkWrap = map.querySelector('[data-card-link]');
+    var link = linkWrap && linkWrap.querySelector('a');
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var current = null;
 
     var select = function (key) {
       var c = data[key];
       if (!c) return;
+      current = key;
       metaEl.textContent = c.name + ' · ' + c.years;
+      if (linkWrap) {
+        linkWrap.hidden = !c.url;
+        if (c.url) link.href = c.url;
+      }
       titleEl.textContent = c.role;
       textEl.textContent = c.text;
       paths.forEach(function (p) {
@@ -50,14 +59,25 @@
       });
     };
 
+    // Click goes to the country's case page. On touch screens the first tap shows the card
+    // and a second tap (or the link in the card) opens the page.
+    var open = function (key) {
+      var c = data[key];
+      if (c && c.url && (canHover || current === key)) {
+        window.location.href = c.url;
+        return;
+      }
+      select(key);
+    };
+
     paths.forEach(function (p) {
       var key = p.getAttribute('data-country');
       p.addEventListener('mouseenter', function () { select(key); });
-      p.addEventListener('click', function () { select(key); });
+      p.addEventListener('click', function () { open(key); });
     });
     chips.forEach(function (b) {
       var key = b.getAttribute('data-country');
-      b.addEventListener('click', function () { select(key); });
+      b.addEventListener('click', function () { open(key); });
       b.addEventListener('mouseenter', function () { select(key); });
     });
   }
