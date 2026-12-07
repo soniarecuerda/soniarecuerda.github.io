@@ -1021,3 +1021,21 @@ a {
 .case__credits {
   padding-top: 32px;
 }
+
+/* ---------- mobile reading fixes (7/12, mobile only) ---------- */
+@media (max-width: 640px) {
+  .hero { padding-top: 32px; }
+  .hero__top { gap: 16px; }
+  .hero__illustration { width: 150px; }
+  .hero__title { font-size: clamp(36px, 10.5vw, 46px); line-height: 1; }
+  .hero__text { margin-top: 20px; }
+  .hero__text .h3 { font-size: 19px; line-height: 1.35; }
+  .doors { margin-top: 28px; }
+  .door { padding: 20px 18px; }
+  /* map: zoom into the part with the highlighted countries so they can be read and tapped */
+  .map__figure { overflow: hidden; margin-top: 16px; }
+  .map__svg { width: 220%; max-width: none; margin-left: -55%; }
+  .about__photo { max-width: 260px; }
+  .h2 { font-size: clamp(30px, 8.5vw, 38px); line-height: 1.08; }
+  #contact-title { font-size: clamp(40px, 12vw, 52px); }
+}

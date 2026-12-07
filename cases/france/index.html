@@ -62,6 +62,7 @@
   @keyframes brake { 0% { transform: rotate(0); } 35% { transform: translateY(2px) rotate(1.6deg); } 70% { transform: rotate(-.6deg); } 100% { transform: rotate(0); } }
   @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
   @keyframes puff { 0% { opacity: .7; transform: translate(0,0) scale(.5); } 100% { opacity: 0; transform: translate(-60px,-16px) scale(1.6); } }
+  @media (max-width: 640px) { .case__hero { padding: 32px 0 24px; } .case__hero h1 { font-size: clamp(30px, 8.6vw, 38px); line-height: 1.05; } .cols, .route, .stats, .result { padding: 40px 0; gap: 28px; } .road { min-width: 0; height: 110px; } .car { width: 120px; margin-left: -60px; } .car-svg { width: 120px; height: auto; } .stops { grid-template-columns: 1fr 1fr; } .stop { min-height: 56px; font-size: 14px; } .detail { padding: 20px; } .detail h3 { font-size: 22px; } .stats b { font-size: 56px; } .case__nav { gap: 6px 16px; } }
   @media (prefers-reduced-motion: reduce) { .car { transition: none; } .wheel, .ant, .puff, .car-body { animation: none !important; } .puff { display: none !important; } }
 </style>
 </head>
