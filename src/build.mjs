@@ -278,7 +278,9 @@ ${A.demo ? `          <p><a class="btn btn--secondary" href="${root}demo/onboard
         <p class="label label--blue">${esc(c.about.label)}</p>
         <h2 class="h2" id="about-title">${esc(c.about.title)}</h2>
       </div>
-      <div class="about about--no-photo">
+      <div class="about${SHOW_IMAGES.aboutPhoto ? '' : ' about--no-photo'}">
+${SHOW_IMAGES.aboutPhoto ? `        <picture><source srcset="${root}${SHOW_IMAGES.aboutPhoto.replace(/\.jpg$/, '.webp')}" type="image/webp"><img class="about__photo" src="${root}${SHOW_IMAGES.aboutPhoto}" alt="Sònia Recuerda" width="640" height="800" loading="lazy" decoding="async"></picture>
+` : ''}
         <div class="about__text">
 ${c.about.paragraphs.map((p) => `          <p class="body">${esc(p)}</p>`).join('\n')}
 ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join('\n')}
@@ -290,8 +292,7 @@ ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="container contact__inner">
       <div class="contact__text">
-${SHOW_IMAGES.contactPhoto ? `        <img class="contact__photo" src="${root}${SHOW_IMAGES.contactPhoto}" width="640" height="800" alt="${esc(c.contact.photoAlt || 'Sònia Recuerda')}" loading="lazy" decoding="async">
-` : ''}        <p class="label">${esc(c.contact.label)}</p>
+        <p class="label">${esc(c.contact.label)}</p>
         <h2 class="display" id="contact-title">${esc(c.contact.title)}</h2>
         <p class="body">${esc(c.contact.text)}</p>
         <p><a class="btn btn--inverse" href="${LINKEDIN}" target="_blank" rel="noopener">${esc(c.contact.linkedin)}</a></p>

@@ -536,7 +536,8 @@ a {
 }
 .about__photo {
   width: 100%;
-  aspect-ratio: 302 / 378;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   background: var(--line);
 }

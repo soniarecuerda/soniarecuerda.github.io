@@ -5,10 +5,10 @@ export const LINKEDIN = 'https://www.linkedin.com/in/sonia-recuerda/';
 export const LETRICIA = 'https://letricia.com.br';
 
 // Web3Forms access key: public by design, it only forwards form messages to Sònia's inbox without showing her address.
-export const WEB3FORMS_KEY = '7bbadd68-24bd-437d-a198-33f8a691511a';
+export const WEB3FORMS_KEY = 'aad90e45-6cc6-451f-a50d-b2484576caac';
 
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
-export const SHOW_IMAGES = { letricia: false, photo: true, contactPhoto: 'assets/img/sonia-photo.jpg' }; // contactPhoto: path under the site root, e.g. 'assets/img/sonia-photo.jpg'
+export const SHOW_IMAGES = { letricia: false, photo: true, aboutPhoto: 'assets/img/sonia-photo.jpg' }; // aboutPhoto: path under the site root (a .webp twin is used if present)
 
 // Downloadable CV (path from the site root), or null to hide the button until the file is approved.
 export const CV_FILE = {
