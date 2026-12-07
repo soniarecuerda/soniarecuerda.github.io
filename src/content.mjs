@@ -91,7 +91,7 @@ export const content = {
         colombia: {
           name: 'Colombia',
           years: '2023–2024',
-          role: 'Assistant project and administration manager',
+          role: 'Project Administration Support Officer',
           text: "International development NGO. A women's economic autonomy project in Tumaco.",
         },
         brazil: {
@@ -209,7 +209,7 @@ export const content = {
         {
           meta: 'MPDL · Colombia · 2023–2024',
           caseLink: { href: 'cases/colombia/' },
-          role: 'Assistant project and administration manager',
+          role: 'Project Administration Support Officer',
           text: "Movimiento por la Paz (MPDL). An AECID-funded women's economic autonomy project in Tumaco: follow-up with community organisations, administration and logistics, and support to donor reporting.",
         },
         {
@@ -345,7 +345,7 @@ export const content = {
         colombia: {
           name: 'Colômbia',
           years: '2023–2024',
-          role: 'Gerente assistente de projeto e administração',
+          role: 'Project Administration Support Officer (apoio à gestão administrativa do projeto)',
           text: 'ONG internacional de desenvolvimento. Um projeto de autonomia econômica das mulheres em Tumaco.',
         },
         brazil: {
@@ -463,7 +463,7 @@ export const content = {
         {
           meta: 'MPDL · Colômbia · 2023–2024',
           caseLink: { href: 'cases/colombia/' },
-          role: 'Gerente assistente de projeto e administração',
+          role: 'Project Administration Support Officer (apoio à gestão administrativa do projeto)',
           text: 'Movimiento por la Paz (MPDL). Um projeto de autonomia econômica das mulheres em Tumaco, financiado pela AECID: acompanhamento das organizações comunitárias, administração e logística, e apoio aos relatórios para o financiador.',
         },
         {

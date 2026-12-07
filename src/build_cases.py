@@ -57,7 +57,7 @@ CASES = [
     headline='Running a donor-funded project where the road is the hardest part.',
     context='Tumaco, on the Pacific coast of Colombia, 2023–2024. Movimiento por la Paz (MPDL), a Spanish development NGO, with a project funded by the Spanish Agency for International Development Cooperation (AECID).',
     problem='Trainings on human rights, leadership and women’s economic autonomy had to reach remote rural communities, and the donor needed reliable monitoring and reporting.',
-    role='Assistant project and administration manager.',
+    role='Project Administration Support Officer.',
     stops=[
       ('Get there', 'Organised the logistics of every activity: travel, venues and suppliers in rural areas.'),
       ('Train with communities', 'Trainings with community organisations of the Alto and Bajo Mira, including Indigenous reserves and coffee and cacao producers.'),
