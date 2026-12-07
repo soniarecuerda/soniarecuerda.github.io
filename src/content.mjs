@@ -86,13 +86,13 @@ export const content = {
           name: 'France',
           years: '2023–2025',
           role: 'Humanitarian worker, then remote recruitment officer',
-          text: 'Grassroots organization supporting displaced women in Calais. Field work in 2023; remote recruitment and onboarding of 20–50 volunteers in 2024–2025.',
+          text: "Refugee Women's Centre, a grassroots organisation supporting displaced women in Calais. Field work in 2023; remote recruitment and onboarding of 20–50 volunteers in 2024–2025.",
         },
         colombia: {
           name: 'Colombia',
           years: '2023–2024',
           role: 'Project Administration Support Officer',
-          text: "International development NGO. A women's economic autonomy project in Tumaco.",
+          text: "Movimiento por la Paz (MPDL), a Spanish development NGO. A women's economic autonomy project in Tumaco.",
         },
         brazil: {
           name: 'Brazil',
@@ -340,13 +340,13 @@ export const content = {
           name: 'França',
           years: '2023–2025',
           role: 'Trabalhadora humanitária e, depois, responsável de recrutamento remota',
-          text: 'Organização de base que apoia mulheres deslocadas em Calais. Trabalho de campo em 2023; recrutamento e onboarding remotos de 20 a 50 voluntários em 2024–2025.',
+          text: 'Refugee Women’s Centre, organização de base que apoia mulheres deslocadas em Calais. Trabalho de campo em 2023; recrutamento e onboarding remotos de 20 a 50 voluntários em 2024–2025.',
         },
         colombia: {
           name: 'Colômbia',
           years: '2023–2024',
           role: 'Project Administration Support Officer (apoio à gestão administrativa do projeto)',
-          text: 'ONG internacional de desenvolvimento. Um projeto de autonomia econômica das mulheres em Tumaco.',
+          text: 'Movimiento por la Paz (MPDL), ONG espanhola de desenvolvimento. Um projeto de autonomia econômica das mulheres em Tumaco.',
         },
         brazil: {
           name: 'Brasil',
