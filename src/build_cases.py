@@ -2,9 +2,10 @@
 """Builds the case pages in /cases/<slug>/index.html.
 Run from the repository root: python3 src/build_cases.py
 Content lives in CASES below. Only facts Sònia has confirmed go here."""
-import html, json, os, re
+import html, json, os, re, hashlib
 
 _here = os.path.dirname(os.path.abspath(__file__))
+CSS_V = hashlib.sha1(open(os.path.join(_here, '..', 'assets', 'css', 'site.css'), 'rb').read()).hexdigest()[:8]
 INDEXABLE = bool(re.search(r'export const INDEXABLE\s*=\s*true', open(os.path.join(_here, 'content.mjs'), encoding='utf-8').read()))
 
 CASES = [
@@ -129,7 +130,7 @@ def page(i, c):
 {ROBOTS}
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/css/fonts.css">
-<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v={CSS_V}">
 <style>{CSS}</style>
 </head>
 <body>

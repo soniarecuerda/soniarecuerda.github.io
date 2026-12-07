@@ -6,6 +6,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { content, COUNTRY_ORDER, LINKEDIN, LETRICIA, SHOW_IMAGES, INDEXABLE, WEB3FORMS_KEY, CV_FILE } from './content.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync as _rf } from 'node:fs';
+import { fileURLToPath as _fu } from 'node:url';
+const _root = _fu(new URL('..', import.meta.url));
+const _h = (f) => createHash('sha1').update(_rf(_root + f)).digest('hex').slice(0, 8);
+const ASSET_V = { css: _h('assets/css/site.css'), js: _h('assets/js/site.js') }; // cache-busting for GitHub Pages
 import { buildMapSvg } from './map.mjs';
 
 const require = createRequire(import.meta.url);
@@ -102,8 +108,8 @@ ${INDEXABLE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonic
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/fonts.css">
-<link rel="stylesheet" href="${root}assets/css/site.css">
-<script src="${root}assets/js/site.js" defer></script>
+<link rel="stylesheet" href="${root}assets/css/site.css?v=${ASSET_V.css}">
+<script src="${root}assets/js/site.js?v=${ASSET_V.js}" defer></script>
 </head>
 <body id="top">
 <a class="skip-link label" href="#main">${esc(c.nav.skip)}</a>
