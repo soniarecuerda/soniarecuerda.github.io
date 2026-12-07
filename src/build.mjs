@@ -333,7 +333,10 @@ ${c.contact.reasons.map((o) => `            <option>${esc(o)}</option>`).join('\
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <p class="label">${esc(c.footer.copy)}</p>
+    <div class="site-footer__meta">
+      <p class="label">${esc(c.footer.copy)}</p>
+      <p class="site-footer__credits">${esc(c.footer.credits)}</p>
+    </div>
     <ul class="site-footer__links">
       <li><a class="label" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a class="label" href="#top">${esc(c.footer.top)}</a></li>

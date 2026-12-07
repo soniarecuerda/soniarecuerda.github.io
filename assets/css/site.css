@@ -1051,3 +1051,15 @@ a {
 .palette-b .contact .btn--inverse,
 .palette-b .contact button[type='submit'] { background: var(--ink); color: var(--paper); }
 .palette-b :focus-visible { outline-color: var(--ink); }
+
+.site-footer__meta {
+  display: grid;
+  gap: 6px;
+}
+.site-footer__credits {
+  font-size: 13px;
+  color: var(--muted);
+}
+.case__credits {
+  padding-top: 32px;
+}
