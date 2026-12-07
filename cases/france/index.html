@@ -37,6 +37,8 @@
   .stop[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .detail { border: 2px solid var(--ink); border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
   .detail h3 { font-family: var(--font-display); font-weight: 500; font-size: 26px; line-height: 1.15; }
+  .stats__k { padding-top: 72px; }
+  .stats__k + .stats { padding-top: 24px; }
   .stats { padding: 72px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; border-bottom: 1px solid var(--line); }
   .stats b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(64px, 8vw, 112px); line-height: 1; }
   .stats span { color: var(--muted); }
@@ -75,13 +77,13 @@
   <h1>From field work in northern France to recruiting volunteers remotely from Brazil.</h1>
 </section>
 <section class="cols">
-  <div><p class="k">Context</p><p>A grassroots organisation supporting displaced women and families in Calais and Grande-Synthe. Field work in 2023; part-time remote recruitment from Belo Horizonte in 2024–2025.</p></div>
-  <div><p class="k">The problem</p><p>Women and families needed shelter, protection follow-up and access to services, day and night, and the field team depended on a steady flow of new volunteers.</p></div>
-  <div><p class="k">My role</p><p>Humanitarian worker in 2023, then recruitment officer working remotely for the team in Calais.</p></div>
+  <div><p class="k">Situation</p><p>Refugee Women’s Centre, a grassroots organisation supporting displaced women and families in Calais and Grande-Synthe. Field work in 2023; part-time remote recruitment from Belo Horizonte in 2024–2025.</p></div>
+  <div><p class="k">The challenge</p><p>Women and families needed shelter, protection follow-up and access to services, day and night, and the field team depended on a steady flow of new volunteers.</p></div>
+  <div><p class="k">Task · my role</p><p>Humanitarian worker in 2023, then recruitment officer working remotely for the team in Calais.</p></div>
 </section>
 <section class="route">
   <div>
-    <p class="k k--blue">What I did · step by step</p>
+    <p class="k k--blue">Action · step by step</p>
     <h2>Pick a stop and the 4x4 drives there.</h2>
   </div>
   <div class="road-wrap"><div class="road" id="road"><div class="car" id="car" style="left: 8%">
@@ -90,7 +92,7 @@
   <div class="stops" id="stops"></div>
   <div class="detail" aria-live="polite"><p class="k" id="d-k"></p><h3 id="d-title"></h3><p id="d-text"></p></div>
 </section>
-<section class="stats"><div><b>20–50</b><span>volunteers recruited and onboarded remotely, across time zones</span></div></section><section class="result"><p class="k">Also</p><p>This work inspired my <a href="../../demo/onboarding/">onboarding automation demo</a>.</p></section>
+<p class="k k--blue stats__k">Result</p><section class="stats"><div><b>20–50</b><span>volunteers recruited and onboarded remotely, across time zones</span></div></section><section class="result"><p class="k">Also</p><p>This work inspired my <a href="../../demo/onboarding/">onboarding automation demo</a>.</p></section>
 <footer class="case__foot">
   <p>Tools: Spreadsheets, application forms, shared calendar, onboarding materials.</p>
   <a class="next" href="../colombia/">Next case: Colombia →</a>
