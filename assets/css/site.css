@@ -914,3 +914,68 @@ a {
     display: none;
   }
 }
+
+/* header role under the name, illustration beside the hero title, contact photo */
+.site-header__name {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+}
+.site-header__role {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 280px);
+  align-items: start;
+  gap: var(--gap);
+}
+.hero__top--solo {
+  grid-template-columns: 1fr;
+}
+.hero__title {
+  margin-top: 0;
+}
+.hero__illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.contact__photo {
+  display: block;
+  width: min(220px, 60%);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 900px) {
+  .hero__top {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+}
+@media (max-width: 640px) {
+  .hero__top {
+    grid-template-columns: 1fr;
+  }
+  .hero__illustration {
+    order: -1;
+    width: 160px;
+  }
+}
+@media (max-width: 640px) {
+  .site-header__name {
+    white-space: normal;
+    min-width: 0;
+  }
+  .site-header__role {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .site-header__inner {
+    gap: 12px;
+  }
+}

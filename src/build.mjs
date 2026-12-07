@@ -110,7 +110,7 @@ ${INDEXABLE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonic
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__name label" href="#top">Sònia Recuerda</a>
+    <a class="site-header__name" href="#top"><span class="label">Sònia Recuerda</span><span class="site-header__role">${esc(c.hero.label)}</span></a>
     <div class="site-header__right">
       <nav class="site-nav" id="site-nav" aria-label="${esc(c.nav.menu)}">
         <ul class="site-nav__list">
@@ -126,12 +126,16 @@ ${nav.map(([id, t]) => `          <li><a class="label" href="#${id}">${esc(t)}</
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="container">
-      <p class="label label--blue">${esc(c.hero.label)}</p>
-      <h1 class="display hero__title" id="hero-title">${esc(c.hero.title)}</h1>
-      <div class="hero__text">
-        <p class="h3">${esc(c.hero.lead)}</p>
-        <p class="body muted">${esc(c.hero.body)}</p>
-      </div>
+      <div class="hero__top${SHOW_IMAGES.photo ? '' : ' hero__top--solo'}">
+        <div class="hero__main">
+          <h1 class="display hero__title" id="hero-title">${esc(c.hero.title)}</h1>
+          <div class="hero__text">
+            <p class="h3">${esc(c.hero.lead)}</p>
+            <p class="body muted">${esc(c.hero.body)}</p>
+          </div>
+        </div>
+${SHOW_IMAGES.photo ? `        <picture class="hero__illustration"><source srcset="${root}assets/img/sonia-illustration.webp" type="image/webp"><img src="${root}assets/img/sonia-illustration.png" alt="${esc(c.about.photoAlt)}" width="640" height="930" fetchpriority="high" decoding="async"></picture>
+` : ''}      </div>
       <nav class="doors" aria-label="${esc(c.hero.doorsLabel)}">
 ${c.hero.doors
   .map(
@@ -274,9 +278,8 @@ ${A.demo ? `          <p><a class="btn btn--secondary" href="${root}demo/onboard
         <p class="label label--blue">${esc(c.about.label)}</p>
         <h2 class="h2" id="about-title">${esc(c.about.title)}</h2>
       </div>
-      <div class="about${SHOW_IMAGES.photo ? '' : ' about--no-photo'}">
-${SHOW_IMAGES.photo ? `        <picture class="about__illustration"><source srcset="${root}assets/img/sonia-illustration.webp" type="image/webp"><img src="${root}assets/img/sonia-illustration.png" alt="${esc(c.about.photoAlt)}" width="640" height="930" loading="lazy" decoding="async"></picture>
-` : ''}        <div class="about__text">
+      <div class="about about--no-photo">
+        <div class="about__text">
 ${c.about.paragraphs.map((p) => `          <p class="body">${esc(p)}</p>`).join('\n')}
 ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join('\n')}
         </div>
@@ -287,7 +290,8 @@ ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="container contact__inner">
       <div class="contact__text">
-        <p class="label">${esc(c.contact.label)}</p>
+${SHOW_IMAGES.contactPhoto ? `        <img class="contact__photo" src="${root}${SHOW_IMAGES.contactPhoto}" alt="${esc(c.contact.photoAlt || 'Sònia Recuerda')}" loading="lazy" decoding="async">
+` : ''}        <p class="label">${esc(c.contact.label)}</p>
         <h2 class="display" id="contact-title">${esc(c.contact.title)}</h2>
         <p class="body">${esc(c.contact.text)}</p>
         <p><a class="btn btn--inverse" href="${LINKEDIN}" target="_blank" rel="noopener">${esc(c.contact.linkedin)}</a></p>
