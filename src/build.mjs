@@ -134,7 +134,7 @@ ${nav.map(([id, t]) => `          <li><a class="label" href="#${id}">${esc(t)}</
             <p class="body muted">${esc(c.hero.body)}</p>
           </div>
         </div>
-${SHOW_IMAGES.photo ? `        <picture class="hero__illustration"><source srcset="${root}assets/img/sonia-illustration.webp" type="image/webp"><img src="${root}assets/img/sonia-illustration.png" alt="${esc(c.about.photoAlt)}" width="640" height="930" fetchpriority="high" decoding="async"></picture>
+${SHOW_IMAGES.photo ? `        <picture class="hero__illustration"><source srcset="${root}assets/img/sonia-illustration.webp" type="image/webp"><img src="${root}assets/img/sonia-illustration.png" alt="${esc(c.about.photoAlt)}" width="640" height="912" fetchpriority="high" decoding="async"></picture>
 ` : ''}      </div>
       <nav class="doors" aria-label="${esc(c.hero.doorsLabel)}">
 ${c.hero.doors
