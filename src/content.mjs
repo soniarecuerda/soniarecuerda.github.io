@@ -5,13 +5,21 @@ export const LINKEDIN = 'https://www.linkedin.com/in/sonia-recuerda/';
 export const LETRICIA = 'https://letricia.com.br';
 
 // Web3Forms access key: public by design, it only forwards form messages to Sònia's inbox without showing her address.
-export const WEB3FORMS_KEY = '7bbadd68-24bd-437d-a198-33f8a691511a';
+export const WEB3FORMS_KEY = 'aad90e45-6cc6-451f-a50d-b2484576caac';
 
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
-export const SHOW_IMAGES = { letricia: false, photo: false };
+export const SHOW_IMAGES = { letricia: false, photo: true, aboutPhoto: 'assets/img/sonia-photo.jpg' }; // aboutPhoto: path under the site root (a .webp twin is used if present)
+
+// Downloadable CV (path from the site root), or null to hide the button until the file is approved.
+export const CV_FILE = {
+  en: 'assets/cv/Sonia_Recuerda_CV_EN.pdf',
+  pt: 'assets/cv/Sonia_Recuerda_CV_PT.pdf',
+  otherEn: ' <a class="exp__cv-alt" href="assets/cv/Sonia_Recuerda_CV_PT.pdf" download>PT</a> · <a class="exp__cv-alt" href="assets/cv/Sonia_Recuerda_CV_ES.pdf" download>ES</a>',
+  otherPt: ' <a class="exp__cv-alt" href="../assets/cv/Sonia_Recuerda_CV_EN.pdf" download>EN</a> · <a class="exp__cv-alt" href="../assets/cv/Sonia_Recuerda_CV_ES.pdf" download>ES</a>',
+};
 
 // false = search engines are asked not to index the site (noindex). Set to true when Sònia wants it public on Google.
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 
 // Order of the countries in the map buttons (most recent first).
 export const COUNTRY_ORDER = ['burkina', 'mozambique', 'france', 'colombia', 'brazil', 'spain', 'portugal', 'chile'];
@@ -39,8 +47,14 @@ export const content = {
     hero: {
       label: 'Project & Operations Manager',
       title: 'Clear plans, reliable data and reports people actually read.',
-      lead: 'Six years managing projects and teams with international organizations taught me how to keep work moving.',
-      body: 'I work remotely from Brazil, per project or part-time, in English, Portuguese, Spanish and French.',
+      lead: 'Six years running programmes and teams for international organisations, most recently two missions with Médecins Sans Frontières (MSF).',
+      body: 'Open to full-time and contractor roles, and to project-based support. Remote from Brazil (UTC-3), in English, Portuguese, Spanish and French.',
+      doorsLabel: 'Two ways in',
+      doors: [
+        { href: '#experience', kicker: "I'm hiring", title: 'Project & operations roles', text: 'Programme delivery, operations and people & operations. Employee or contractor (CNPJ), with overlap with US and European hours.', cta: 'See experience and CV' },
+        { href: '#services', kicker: 'I need project support', title: 'A hand with one project', text: 'Coordination, reporting, process documentation and onboarding, per project or part-time.', cta: 'See services and samples' },
+      ],
+      liveHere: 'Today I live here',
       cta: "Let's talk",
       linkedin: 'LinkedIn',
     },
@@ -60,13 +74,13 @@ export const content = {
           name: 'Burkina Faso',
           years: '2026',
           role: 'Health promotion, community engagement and social work manager',
-          text: 'International medical humanitarian organization. A team of 12 and four local partner associations.',
+          text: 'Médecins Sans Frontières (MSF). A team of 12 and four local partner associations.',
         },
         mozambique: {
           name: 'Mozambique',
           years: '2025',
           role: 'Exit strategy and handover',
-          text: 'International medical humanitarian organization. A team of 39 in three districts and the handover of 135 community health workers to the Ministry of Health.',
+          text: 'Médecins Sans Frontières (MSF). A team of 39 in three districts and the handover of 135 community health workers to the Ministry of Health.',
         },
         france: {
           name: 'France',
@@ -88,7 +102,7 @@ export const content = {
         },
         spain: {
           name: 'Spain',
-          years: '2017–2021',
+          years: '2017–2022',
           role: 'Social projects in the Barcelona area',
           text: 'Fundació Pere Tarrés, the Spanish Red Cross and a city council.',
         },
@@ -115,8 +129,12 @@ export const content = {
           text: 'Work plans, timelines and follow-up, so everyone knows what comes next and who is doing it.',
         },
         {
-          title: 'Reporting and indicators',
-          text: 'Weekly, monthly and donor reports, indicators and simple dashboards that show what is working and what is not.',
+          title: 'Reporting and KPIs',
+          text: 'Weekly, monthly and stakeholder reports, indicators and simple dashboards that show what is working and what is not.',
+        },
+        {
+          title: 'Operations and budgets',
+          text: 'Budget follow-up, purchase requests, supplier invoices and audit-ready files, in ERP systems or a well-kept spreadsheet.',
         },
         {
           title: 'Processes and documentation',
@@ -130,14 +148,10 @@ export const content = {
           title: 'Surveys and data',
           text: 'Survey design, sampling, data collection on KoboToolbox and clear analysis to support decisions.',
         },
-        {
-          title: 'Teams and partners',
-          text: 'Meetings, follow-up and communication with partner organizations and teams, in four languages.',
-        },
       ],
     },
     work: {
-      label: 'Selected work',
+      label: 'Samples and side projects',
       letricia: {
         title: 'Letrícia: online store for a handmade ceramics brand',
         meta: 'Brazil · A brand I co-run · 2026',
@@ -163,51 +177,58 @@ export const content = {
       },
     },
     experience: {
+      cv: 'Download CV (PDF)',
       caseLabel: 'Read the case',
       label: 'Experience',
       title: 'Where I have worked',
       items: [
         {
-          meta: 'Burkina Faso · 2026',
+          meta: 'MSF · Burkina Faso · 2026',
           caseLink: { href: 'cases/burkina-faso/' },
-          role: 'Health promotion, community engagement and social work manager',
-          text: 'International medical humanitarian organization. Led a team of 12 and a department working with four local partner associations, whose activities reached nearly 10,000 people in seven months. Ran a patient satisfaction survey and wrote the handover and annual planning documents.',
+          role: 'Community Engagement, Social Work & Health Promotion Manager',
+          text: 'Médecins Sans Frontières (MSF). Ran the community engagement, health promotion and social work department of a hospital project: a team of 12 and four local partner associations, whose activities reached nearly 10,000 people in seven months. Planned and monitored the strategy with weekly to quarterly reporting, wrote a budgeted scale-up proposal that was approved, and set up a patient satisfaction survey from scratch.',
         },
         {
-          meta: 'Mozambique · 2025',
+          meta: 'MSF · Mozambique · 2025',
           caseLink: { href: 'cases/mozambique/' },
-          role: 'Exit strategy and handover',
-          text: 'International medical humanitarian organization. Managed a team of 39 people in three districts, led the emergency response for internally displaced people and the handover of 135 community health workers to the Ministry of Health.',
+          role: 'Community Engagement & Health Promotion Manager',
+          text: 'Médecins Sans Frontières (MSF). Managed a team of 39 people across three districts, led the emergency response for internally displaced people and the handover of 135 community health workers to the Ministry of Health, with processes, tools and training materials documented.',
         },
         {
           meta: 'Remote · 2024–2025',
           caseLink: { href: 'cases/france/' },
           role: 'Recruitment officer',
-          text: 'Grassroots organization supporting displaced women in France. Recruited and onboarded 20–50 volunteers remotely, across time zones.',
+          text: "Refugee Women's Centre, a grassroots organisation supporting displaced women in France. Ran the full recruitment and onboarding cycle for 20–50 volunteers remotely, across time zones.",
         },
         {
           meta: 'France · 2023',
           caseLink: { href: 'cases/france/' },
           role: 'Humanitarian worker',
-          text: 'The same organization, in Calais and Grande-Synthe. Access to shelter, follow-up of protection cases and distributions.',
+          text: "Refugee Women's Centre, in Calais and Grande-Synthe. Shelter coordination, protection case follow-up with a KoboToolbox case database, and distributions.",
         },
         {
-          meta: 'Colombia · 2023–2024',
+          meta: 'MPDL · Colombia · 2023–2024',
           caseLink: { href: 'cases/colombia/' },
           role: 'Assistant project and administration manager',
-          text: "International development NGO. Project and administrative management of a women's economic autonomy project in Tumaco.",
+          text: "Movimiento por la Paz (MPDL). An AECID-funded women's economic autonomy project in Tumaco: follow-up with community organisations, administration and logistics, and support to donor reporting.",
         },
         {
-          meta: 'Brazil · 2022–2023',
+          meta: 'Providens · Brazil · 2024',
+          caseLink: { href: 'cases/brazil/' },
+          role: 'Assistant project manager',
+          text: 'A municipal social programme in Belo Horizonte: activity and budget tracking, progress reports and activity design.',
+        },
+        {
+          meta: 'TETO · Brazil · 2022–2023',
           caseLink: { href: 'cases/brazil/' },
           role: 'Community engagement coordinator',
-          text: 'NGO working in informal settlements. Participatory diagnostics with communities in Belo Horizonte.',
+          text: 'TETO Brasil, an NGO working in informal settlements. Coordinated participatory diagnostics in Belo Horizonte: data collection, volunteer mobilisation and reports.',
         },
         {
-          meta: 'Spain · 2017–2021',
+          meta: 'Spain · 2017–2022',
           caseLink: { href: 'cases/spain/' },
-          role: 'Social projects',
-          text: 'Project director at Fundació Pere Tarrés, social projects coordinator at the Spanish Red Cross and community worker at a city council, in the Barcelona area.',
+          role: 'Project manager and social projects',
+          text: 'Project manager at Fundació Pere Tarrés (2021–2022): a municipally funded social project, with team management, onboarding, purchasing, invoices and audit documentation. Before that, the Spanish Red Cross and Cerdanyola city council, in the Barcelona area.',
         },
       ],
     },
@@ -215,27 +236,29 @@ export const content = {
       label: 'Tools & languages',
       toolsTitle: 'Tools',
       toolsText:
-        'Asana, Trello, Notion, Airtable, Make, Power BI, Excel, Google Workspace, Office 365, KoboToolbox, HMIS, STATA, OpenStreetMap, Canva',
+        'Excel, Power BI, ERP systems (purchasing and invoices), SharePoint, Asana, Trello, Notion, Airtable, Make, Google Workspace, Microsoft 365, KoboToolbox, HMIS, STATA, OpenStreetMap, Canva',
       langTitle: 'Languages',
       langText: 'Spanish and Catalan (native), Portuguese (C2), English (C1), French (B2)',
     },
     about: {
       label: 'About',
       title: "Hi, I'm Sònia.",
-      photoAlt: 'Portrait of Sònia Recuerda',
+      photoAlt: 'Illustration of Sònia at her laptop with a cup of coffee, saying: Hi, I\'m Sònia. Welcome!',
       paragraphs: [
-        "I spent over six years managing community and communication projects with international organizations in Brazil, Colombia, Mozambique and Burkina Faso. That's where I learned to listen first, organize complex information and explain it simply.",
-        "Today I bring that to project and operations work: planning, reporting, process documentation and onboarding. I'm based in Belo Horizonte, Brazil, and work remotely, per project or part-time.",
+        "I spent over six years running programmes and teams with international organisations, including Médecins Sans Frontières, in Brazil, Colombia, Mozambique and Burkina Faso. That's where I learned to listen first, organise complex information and explain it simply.",
+        "Today I bring that to project and operations work: planning, budgets, reporting, process documentation and onboarding. I'm based in Belo Horizonte, Brazil, and work remotely as an employee, a contractor or per project.",
       ],
       notes: [
-        "Psychology degree and a master's in psychosocial intervention and research (UAB). Google Project Management Certificate.",
+        "Psychology degree and a master's in psychosocial intervention and research (UAB), postgraduate diploma in international cooperation projects (UOC) and Google Project Management Certificate.",
         'Languages: English, Portuguese, Spanish, Catalan and French.',
       ],
     },
     contact: {
       label: 'Contact',
       title: "Let's work together",
-      text: "Tell me what your team needs and I'll get back to you within two working days.",
+      text: "Hiring for a role or need a hand with a project? Tell me what you need and I'll get back to you within two working days.",
+      reason: 'I am writing because',
+      reasons: ["I'm hiring for a role", 'I need project support', 'Something else'],
       linkedin: 'LinkedIn',
       formTitle: 'Contact form',
       name: 'Name',
@@ -251,6 +274,7 @@ export const content = {
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',
+      credits: 'Website designed by Sònia Recuerda with Claude · Illustrations by Letícia Naves',
       top: 'Back to top',
     },
   },
@@ -277,8 +301,14 @@ export const content = {
     hero: {
       label: 'Gestora de Projetos e Operações',
       title: 'Planos claros, dados confiáveis e relatórios que as pessoas realmente leem.',
-      lead: 'Seis anos gerenciando projetos e equipes com organizações internacionais me ensinaram a manter o trabalho andando.',
-      body: 'Trabalho de forma remota a partir do Brasil, por projeto ou meio período, em inglês, português, espanhol e francês.',
+      lead: 'Seis anos gerenciando programas e equipes em organizações internacionais, mais recentemente em duas missões com Médicos Sem Fronteiras (MSF).',
+      body: 'Aberta a vagas CLT ou PJ e a apoio por projeto. Remota a partir do Brasil, em português, inglês, espanhol e francês.',
+      doorsLabel: 'Duas portas de entrada',
+      doors: [
+        { href: '#experience', kicker: 'Estou contratando', title: 'Vagas de projetos e operações', text: 'Gestão de programas, operações e people & operations. CLT ou PJ, com horário compatível com os EUA e a Europa.', cta: 'Ver experiência e CV' },
+        { href: '#services', kicker: 'Preciso de apoio', title: 'Uma mão em um projeto', text: 'Coordenação, relatórios, documentação de processos e onboarding, por projeto ou meio período.', cta: 'Ver serviços e exemplos' },
+      ],
+      liveHere: 'Hoje moro aqui',
       cta: 'Vamos conversar',
       linkedin: 'LinkedIn',
     },
@@ -298,13 +328,13 @@ export const content = {
           name: 'Burkina Faso',
           years: '2026',
           role: 'Gerente de promoção da saúde, engajamento comunitário e serviço social',
-          text: 'Organização humanitária médica internacional. Uma equipe de 12 pessoas e quatro associações locais parceiras.',
+          text: 'Médicos Sem Fronteiras (MSF). Uma equipe de 12 pessoas e quatro associações locais parceiras.',
         },
         mozambique: {
           name: 'Moçambique',
           years: '2025',
           role: 'Estratégia de saída e transição',
-          text: 'Organização humanitária médica internacional. Uma equipe de 39 pessoas em três distritos e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde.',
+          text: 'Médicos Sem Fronteiras (MSF). Uma equipe de 39 pessoas em três distritos e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde.',
         },
         france: {
           name: 'França',
@@ -326,7 +356,7 @@ export const content = {
         },
         spain: {
           name: 'Espanha',
-          years: '2017–2021',
+          years: '2017–2022',
           role: 'Projetos sociais na região de Barcelona',
           text: 'Fundació Pere Tarrés, Cruz Vermelha Espanhola e uma prefeitura.',
         },
@@ -353,8 +383,12 @@ export const content = {
           text: 'Planos de trabalho, cronogramas e acompanhamento, para que todos saibam o que vem a seguir e quem está fazendo o quê.',
         },
         {
-          title: 'Relatórios e indicadores',
-          text: 'Relatórios semanais, mensais e para financiadores, indicadores e painéis simples que mostram o que funciona e o que não funciona.',
+          title: 'Relatórios e KPIs',
+          text: 'Relatórios semanais, mensais e para stakeholders, indicadores e painéis simples que mostram o que funciona e o que não funciona.',
+        },
+        {
+          title: 'Operações e orçamento',
+          text: 'Acompanhamento de orçamento, requisições de compra, notas fiscais de fornecedores e arquivos prontos para auditoria, em ERP ou numa planilha bem cuidada.',
         },
         {
           title: 'Processos e documentação',
@@ -368,14 +402,10 @@ export const content = {
           title: 'Pesquisas e dados',
           text: 'Desenho de pesquisas, amostragem, coleta de dados no KoboToolbox e análises claras para apoiar decisões.',
         },
-        {
-          title: 'Equipes e parceiros',
-          text: 'Reuniões, acompanhamento e comunicação com organizações parceiras e equipes, em quatro idiomas.',
-        },
       ],
     },
     work: {
-      label: 'Trabalho',
+      label: 'Exemplos e projetos paralelos',
       letricia: {
         title: 'Letrícia: loja virtual para uma marca de cerâmica feita à mão',
         meta: 'Brasil · Marca da qual faço parte · 2026',
@@ -401,51 +431,58 @@ export const content = {
       },
     },
     experience: {
+      cv: 'Baixar CV (PDF)',
       caseLabel: 'Ler o caso (em inglês)',
       label: 'Experiência',
       title: 'Onde já trabalhei',
       items: [
         {
-          meta: 'Burkina Faso · 2026',
+          meta: 'MSF · Burkina Faso · 2026',
           caseLink: { href: 'cases/burkina-faso/' },
-          role: 'Gerente de promoção da saúde, engajamento comunitário e serviço social',
-          text: 'Organização humanitária médica internacional. Liderei uma equipe de 12 pessoas e um departamento que trabalhava com quatro associações locais parceiras, cujas atividades alcançaram quase 10.000 pessoas em sete meses. Conduzi uma pesquisa de satisfação de pacientes e redigi os documentos de passagem de função e de planejamento anual.',
+          role: 'Gerente de engajamento comunitário, serviço social e promoção da saúde',
+          text: 'Médicos Sem Fronteiras (MSF). Gerenciei o departamento de engajamento comunitário, promoção da saúde e serviço social de um projeto hospitalar: uma equipe de 12 pessoas e quatro associações locais parceiras, cujas atividades alcançaram quase 10.000 pessoas em sete meses. Planejei e monitorei a estratégia com relatórios semanais a trimestrais, redigi uma proposta orçada de ampliação que foi aprovada e montei do zero uma pesquisa de satisfação de pacientes.',
         },
         {
-          meta: 'Moçambique · 2025',
+          meta: 'MSF · Moçambique · 2025',
           caseLink: { href: 'cases/mozambique/' },
-          role: 'Estratégia de saída e transição',
-          text: 'Organização humanitária médica internacional. Gerenciei uma equipe de 39 pessoas em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde.',
+          role: 'Gerente de engajamento comunitário e promoção da saúde',
+          text: 'Médicos Sem Fronteiras (MSF). Gerenciei uma equipe de 39 pessoas em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde, com processos, ferramentas e materiais de formação documentados.',
         },
         {
           meta: 'Remoto · 2024–2025',
           caseLink: { href: 'cases/france/' },
           role: 'Responsável de recrutamento',
-          text: 'Organização de base que apoia mulheres deslocadas na França. Recrutei e integrei de 20 a 50 voluntários à distância, em diferentes fusos horários.',
+          text: "Refugee Women's Centre, organização de base que apoia mulheres deslocadas na França. Conduzi todo o ciclo de recrutamento e onboarding de 20 a 50 voluntários à distância, em diferentes fusos horários.",
         },
         {
           meta: 'França · 2023',
           caseLink: { href: 'cases/france/' },
           role: 'Trabalhadora humanitária',
-          text: 'A mesma organização, em Calais e Grande-Synthe. Acesso a abrigos, acompanhamento de casos de proteção e distribuições.',
+          text: "Refugee Women's Centre, em Calais e Grande-Synthe. Coordenação de abrigos, acompanhamento de casos de proteção com uma base de dados no KoboToolbox e distribuições.",
         },
         {
-          meta: 'Colômbia · 2023–2024',
+          meta: 'MPDL · Colômbia · 2023–2024',
           caseLink: { href: 'cases/colombia/' },
           role: 'Gerente assistente de projeto e administração',
-          text: 'ONG internacional de desenvolvimento. Gestão de projeto e administração de um projeto de autonomia econômica das mulheres em Tumaco.',
+          text: 'Movimiento por la Paz (MPDL). Um projeto de autonomia econômica das mulheres em Tumaco, financiado pela AECID: acompanhamento das organizações comunitárias, administração e logística, e apoio aos relatórios para o financiador.',
         },
         {
-          meta: 'Brasil · 2022–2023',
+          meta: 'Providens · Brasil · 2024',
+          caseLink: { href: 'cases/brazil/' },
+          role: 'Gerente assistente de projeto',
+          text: 'Um programa social municipal em Belo Horizonte: acompanhamento de atividades e orçamento, relatórios de progresso e desenho de atividades.',
+        },
+        {
+          meta: 'TETO · Brasil · 2022–2023',
           caseLink: { href: 'cases/brazil/' },
           role: 'Coordenadora de engajamento comunitário',
-          text: 'ONG que atua em assentamentos informais. Diagnósticos participativos com comunidades em Belo Horizonte.',
+          text: 'TETO Brasil, ONG que atua em assentamentos informais. Coordenei diagnósticos participativos em Belo Horizonte: coleta de dados, mobilização de voluntários e relatórios.',
         },
         {
-          meta: 'Espanha · 2017–2021',
+          meta: 'Espanha · 2017–2022',
           caseLink: { href: 'cases/spain/' },
-          role: 'Projetos sociais',
-          text: 'Diretora de projeto na Fundació Pere Tarrés, coordenadora de projetos sociais na Cruz Vermelha Espanhola e educadora social em uma prefeitura, na região de Barcelona.',
+          role: 'Gerente de projeto e projetos sociais',
+          text: 'Gerente de projeto na Fundació Pere Tarrés (2021–2022): um projeto social financiado pela prefeitura, com gestão de equipe, onboarding, compras, notas fiscais e documentação para auditoria. Antes, a Cruz Vermelha Espanhola e a prefeitura de Cerdanyola, na região de Barcelona.',
         },
       ],
     },
@@ -453,27 +490,29 @@ export const content = {
       label: 'Ferramentas e idiomas',
       toolsTitle: 'Ferramentas',
       toolsText:
-        'Asana, Trello, Notion, Airtable, Make, Power BI, Excel, Google Workspace, Office 365, KoboToolbox, HMIS, STATA, OpenStreetMap, Canva',
+        'Excel, Power BI, sistemas ERP (compras e notas fiscais), SharePoint, Asana, Trello, Notion, Airtable, Make, Google Workspace, Microsoft 365, KoboToolbox, HMIS, STATA, OpenStreetMap, Canva',
       langTitle: 'Idiomas',
       langText: 'Espanhol e catalão (nativos), português (C2), inglês (C1), francês (B2)',
     },
     about: {
       label: 'Sobre',
       title: 'Oi, eu sou a Sònia.',
-      photoAlt: 'Retrato de Sònia Recuerda',
+      photoAlt: 'Ilustração da Sònia no notebook com uma xícara de café, dizendo: Hi, I\'m Sònia. Welcome!',
       paragraphs: [
-        'Passei mais de seis anos gerenciando projetos comunitários e de comunicação com organizações internacionais no Brasil, na Colômbia, em Moçambique e em Burkina Faso. Foi ali que aprendi a ouvir primeiro, organizar informações complexas e explicá-las de forma simples.',
-        'Hoje aplico isso à gestão de projetos e operações: planejamento, relatórios, documentação de processos e onboarding. Moro em Belo Horizonte e trabalho de forma remota, por projeto ou meio período.',
+        'Passei mais de seis anos gerenciando programas e equipes com organizações internacionais, incluindo Médicos Sem Fronteiras, no Brasil, na Colômbia, em Moçambique e em Burkina Faso. Foi ali que aprendi a ouvir primeiro, organizar informações complexas e explicá-las de forma simples.',
+        'Hoje aplico isso à gestão de projetos e operações: planejamento, orçamento, relatórios, documentação de processos e onboarding. Moro em Belo Horizonte e trabalho de forma remota, como CLT, PJ ou por projeto.',
       ],
       notes: [
-        'Graduação em Psicologia e mestrado em Intervenção e Pesquisa Psicossocial (UAB). Google Project Management Certificate.',
+        'Graduação em Psicologia e mestrado em Intervenção e Pesquisa Psicossocial (UAB), pós-graduação em Projetos de Cooperação Internacional (UOC) e Google Project Management Certificate.',
         'Idiomas: inglês, português, espanhol, catalão e francês.',
       ],
     },
     contact: {
       label: 'Contato',
       title: 'Vamos trabalhar juntos',
-      text: 'Me conte do que a sua equipe precisa e eu respondo em até dois dias úteis.',
+      text: 'Está contratando ou precisa de ajuda com um projeto? Me conte do que você precisa e eu respondo em até dois dias úteis.',
+      reason: 'Estou escrevendo porque',
+      reasons: ['Estou contratando para uma vaga', 'Preciso de apoio em um projeto', 'Outro assunto'],
       linkedin: 'LinkedIn',
       formTitle: 'Formulário de contato',
       name: 'Nome',
@@ -489,6 +528,7 @@ export const content = {
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',
+      credits: 'Site desenhado por Sònia Recuerda com Claude · Ilustrações de Letícia Naves',
       top: 'Voltar ao topo',
     },
   },

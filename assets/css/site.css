@@ -536,7 +536,8 @@ a {
 }
 .about__photo {
   width: 100%;
-  aspect-ratio: 302 / 378;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   background: var(--line);
 }
@@ -790,4 +791,233 @@ a {
     flex-direction: column;
     gap: 12px;
   }
+}
+
+/* ---------- launch 12/2026: doors, map note, illustration, cv ---------- */
+
+.doors {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+.door {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.door:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.door--primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+.door--primary:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+.door__kicker {
+  opacity: 0.8;
+}
+.door__cta {
+  margin-top: 6px;
+  font-weight: 500;
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.door:focus-visible {
+  outline-offset: 4px;
+}
+
+.map__figure {
+  margin-bottom: 72px;
+}
+.map__here {
+  position: absolute;
+  left: 39.2%;
+  top: calc(73.5% + 16px);
+  width: 11%;
+  max-width: 150px;
+  height: auto;
+  pointer-events: none;
+}
+
+.about__illustration {
+  display: block;
+  width: 100%;
+}
+.about__illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.exp__cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 24px;
+}
+.exp__cv-alt {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+.field select {
+  width: 100%;
+  height: 49px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--paper);
+  border-radius: 8px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5f3ee' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--fs-body);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field select option {
+  color: var(--ink);
+}
+.field select:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .doors {
+    grid-template-columns: 1fr;
+  }
+  .map__figure {
+    margin-bottom: 0;
+  }
+  .map__here {
+    display: none; /* the card stacks under the map here, so % offsets no longer match the SVG */
+  }
+  .about__illustration {
+    max-width: 320px;
+  }
+}
+@media (max-width: 640px) {
+  .map__here {
+    display: none;
+  }
+}
+
+/* header role under the name, illustration beside the hero title, contact photo */
+.site-header__name {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+}
+.site-header__role {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.hero__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 20vw, 280px);
+  align-items: start;
+  gap: var(--gap);
+}
+.hero__top--solo {
+  grid-template-columns: 1fr;
+}
+.hero__title {
+  margin-top: 0;
+}
+.hero__illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.contact__photo {
+  display: block;
+  width: min(220px, 60%);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+@media (max-width: 900px) {
+  .hero__top {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+}
+@media (max-width: 640px) {
+  .hero__top {
+    grid-template-columns: 1fr;
+  }
+  .hero__illustration {
+    order: -1;
+    width: 160px;
+  }
+}
+@media (max-width: 640px) {
+  .site-header__name {
+    white-space: normal;
+    min-width: 0;
+  }
+  .site-header__role {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .site-header__inner {
+    gap: 12px;
+  }
+}
+
+/* ---------- bigger hero illustration ---------- */
+.hero__top {
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 32vw, 460px);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .hero__top { grid-template-columns: minmax(0, 1fr) 200px; }
+}
+@media (max-width: 640px) {
+  .hero__top { grid-template-columns: 1fr; }
+  .hero__illustration { width: 240px; }
+}
+
+/* ---------- colours from the illustration ----------
+   Red #EC6A56 and mustard #BF9600 fail contrast as text on paper (2.8 and 2.5),
+   so they are used as fills behind ink text (5.9 and 6.7). For coloured text,
+   the darker tones #B3412F (5.1) and #7A5F00 (5.5) are used. */
+:root {
+  --red: #ec6a56;
+  --red-dark: #b3412f;
+  --mustard: #bf9600;
+  --mustard-dark: #7a5f00;
+  --mustard-soft: #f1e3b3;
+  --red-soft: #f9d9d2;
+}
+
+/* mustard background for "How I can help" (chosen 7/12) */
+#services { background: var(--mustard-soft); }
+
+.site-footer__meta {
+  display: grid;
+  gap: 6px;
+}
+.site-footer__credits {
+  font-size: 13px;
+  color: var(--muted);
+}
+.case__credits {
+  padding-top: 32px;
 }
