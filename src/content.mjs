@@ -19,7 +19,7 @@ export const CV_FILE = {
 };
 
 // false = search engines are asked not to index the site (noindex). Set to true when Sònia wants it public on Google.
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 
 // Order of the countries in the map buttons (most recent first).
 export const COUNTRY_ORDER = ['burkina', 'mozambique', 'france', 'colombia', 'brazil', 'spain', 'portugal', 'chile'];
