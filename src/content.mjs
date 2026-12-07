@@ -8,7 +8,7 @@ export const LETRICIA = 'https://letricia.com.br';
 export const WEB3FORMS_KEY = '7bbadd68-24bd-437d-a198-33f8a691511a';
 
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
-export const SHOW_IMAGES = { letricia: false, photo: true, contactPhoto: null }; // contactPhoto: path under the site root, e.g. 'assets/img/sonia-photo.jpg'
+export const SHOW_IMAGES = { letricia: false, photo: true, contactPhoto: 'assets/img/sonia-photo.jpg' }; // contactPhoto: path under the site root, e.g. 'assets/img/sonia-photo.jpg'
 
 // Downloadable CV (path from the site root), or null to hide the button until the file is approved.
 export const CV_FILE = {

@@ -290,7 +290,7 @@ ${c.about.notes.map((p) => `          <p class="body muted">${esc(p)}</p>`).join
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="container contact__inner">
       <div class="contact__text">
-${SHOW_IMAGES.contactPhoto ? `        <img class="contact__photo" src="${root}${SHOW_IMAGES.contactPhoto}" alt="${esc(c.contact.photoAlt || 'Sònia Recuerda')}" loading="lazy" decoding="async">
+${SHOW_IMAGES.contactPhoto ? `        <img class="contact__photo" src="${root}${SHOW_IMAGES.contactPhoto}" width="640" height="800" alt="${esc(c.contact.photoAlt || 'Sònia Recuerda')}" loading="lazy" decoding="async">
 ` : ''}        <p class="label">${esc(c.contact.label)}</p>
         <h2 class="display" id="contact-title">${esc(c.contact.title)}</h2>
         <p class="body">${esc(c.contact.text)}</p>
