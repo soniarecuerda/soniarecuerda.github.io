@@ -844,8 +844,8 @@ a {
 }
 .map__here {
   position: absolute;
-  left: 38.4%;
-  top: calc(73.5% + 4px);
+  left: 39.2%;
+  top: calc(73.5% + 16px);
   width: 11%;
   max-width: 150px;
   height: auto;
@@ -903,8 +903,7 @@ a {
     margin-bottom: 0;
   }
   .map__here {
-    width: 16%;
-    top: calc(73.5% - 2px);
+    display: none; /* the card stacks under the map here, so % offsets no longer match the SVG */
   }
   .about__illustration {
     max-width: 320px;
@@ -995,7 +994,7 @@ a {
   .hero__illustration { width: 240px; }
 }
 
-/* ---------- palettes from the illustration (body.palette-a / body.palette-b) ----------
+/* ---------- colours from the illustration ----------
    Red #EC6A56 and mustard #BF9600 fail contrast as text on paper (2.8 and 2.5),
    so they are used as fills behind ink text (5.9 and 6.7). For coloured text,
    the darker tones #B3412F (5.1) and #7A5F00 (5.5) are used. */
@@ -1008,49 +1007,8 @@ a {
   --red-soft: #f9d9d2;
 }
 
-/* A · blue stays the lead colour, red and mustard as friendly accents */
-.palette-a .door:not(.door--primary) { background: var(--red); border-color: var(--red); color: var(--ink); }
-.palette-a .door:not(.door--primary):hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.palette-a .chip[aria-pressed='true'] { background: var(--mustard); border-color: var(--mustard); color: var(--ink); }
-.palette-a .chip:hover { background: var(--mustard-soft); }
-.palette-a .map__country:hover,
-.palette-a .map__country.is-active { fill: var(--mustard); }
-.palette-a .map__card { border-top: 3px solid var(--mustard); }
-.palette-a .service-list { border-color: var(--red); }
-.palette-a #services { background: var(--mustard-soft); }
-.palette-a .contact .btn--inverse,
-.palette-a .contact button[type='submit'] { background: var(--red); color: var(--ink); }
-
-/* B · warm: red leads, mustard supports, blue only in the illustration line */
-.palette-b .label--blue,
-.palette-b .site-header__role,
-.palette-b .exp__link a,
-.palette-b .exp__cv-alt { color: var(--red-dark); }
-.palette-b .door--primary { background: var(--red); border-color: var(--red); color: var(--ink); }
-.palette-b .door--primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--paper); }
-.palette-b .door:not(.door--primary) { background: var(--mustard-soft); border-color: var(--mustard); }
-.palette-b .btn--primary { background: var(--ink); color: var(--paper); }
-.palette-b .btn--primary:hover { background: var(--red-dark); }
-.palette-b .map__country { fill: var(--red); }
-.palette-b .map__country:hover,
-.palette-b .map__country.is-active { fill: var(--mustard); }
-.palette-b .chip[aria-pressed='true'] { background: var(--red); border-color: var(--red); color: var(--ink); }
-.palette-b #services { background: var(--red-soft); }
-.palette-b .contact { background: var(--mustard); color: var(--ink); }
-.palette-b .contact .label,
-.palette-b .contact .body,
-.palette-b .contact__note,
-.palette-b .contact__status { color: var(--ink); }
-.palette-b .field input,
-.palette-b .field textarea,
-.palette-b .field select { border-color: var(--ink); color: var(--ink); }
-.palette-b .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.5'/%3E%3C/svg%3E"); }
-.palette-b .field input:focus-visible,
-.palette-b .field textarea:focus-visible,
-.palette-b .field select:focus-visible { outline-color: var(--ink); }
-.palette-b .contact .btn--inverse,
-.palette-b .contact button[type='submit'] { background: var(--ink); color: var(--paper); }
-.palette-b :focus-visible { outline-color: var(--ink); }
+/* mustard background for "How I can help" (chosen 7/12) */
+#services { background: var(--mustard-soft); }
 
 .site-footer__meta {
   display: grid;
