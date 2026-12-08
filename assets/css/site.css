@@ -309,3 +309,13 @@ button { font: inherit; }
 .story.big .thumb { width: 300px; }
 .page-work .cols--work > div > .story:first-of-type { padding-top: 8px; }
 @media (max-width: 640px) { .story.big .thumb { width: 100%; } }
+
+/* hero: the illustration's base lines up with the last line of the title (desktop and tablet) */
+@media (min-width: 641px) {
+  .p-grid { row-gap: 0; align-items: end; }
+  .p-text { display: contents; }
+  .hbig { grid-column: 1; grid-row: 1; }
+  .p-intro, .p-foot { grid-column: 1; }
+  .p-ill { grid-column: 2; grid-row: 1; align-self: end; padding: 0; }
+  .p-ill img { max-height: 440px; width: auto; max-width: 100%; }
+}
