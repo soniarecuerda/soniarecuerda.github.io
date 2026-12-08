@@ -323,3 +323,6 @@ button { font: inherit; }
   .p-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
   .p-ill img { max-height: 500px; }
 }
+/* "Today I live here": out over the Atlantic so it does not cover Brazil */
+.map__here { transform: translate(26%, 5%); }
+@media (max-width: 640px) { .map__here { transform: translate(24%, 4%); } }
