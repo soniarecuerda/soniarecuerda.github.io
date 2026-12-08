@@ -319,3 +319,7 @@ button { font: inherit; }
   .p-ill { grid-column: 2; grid-row: 1; align-self: end; padding: 0; }
   .p-ill img { max-height: 440px; width: auto; max-width: 100%; }
 }
+@media (min-width: 641px) {
+  .p-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); }
+  .p-ill img { max-height: 500px; }
+}
