@@ -139,30 +139,39 @@ ${siteHeader(c, { homeHref: '../', workHref: './', enHref: isPt ? '../../work/' 
     </div>
   </section>
 
-  <section class="section work-grid-wrap" aria-label="${esc(W.label)}">
+  <section class="work-list-wrap" aria-label="${esc(W.label)}">
     <div class="container">
-      <ul class="work-grid">
-        <li class="work-card">
-          <p class="label work-card__tag work-card__tag--real">${esc(W.tagReal)}</p>
-          <h2 class="h2 h2--small">${esc(L.title)}</h2>
-          <p class="label muted">${esc(L.meta)}</p>
-${SHOW_IMAGES.letricia ? `          <img class="work-card__img" src="${root}assets/img/letricia-store.jpg" alt="${esc(L.imageAlt)}" width="954" height="668" loading="lazy" decoding="async">
-` : ''}          <p class="body work-card__lead">${esc(L.lead)}</p>
-          <p class="label muted">${esc(L.whatLabel)}</p>
-          <ul class="dash-list body">
-${L.bullets.map((b) => `            <li>${esc(b)}</li>`).join('\n')}
-          </ul>
-          <p class="work-card__action"><a class="btn btn--secondary" href="${LETRICIA}" target="_blank" rel="noopener">${esc(L.link)} ↗</a></p>
+      <ol class="work-list">
+        <li class="work-item">
+          <div class="work-item__head">
+            <p class="label work-item__index"><span>01</span> ${esc(W.tagReal)}</p>
+            <h2 class="h2 work-item__title">${esc(L.title)}</h2>
+            <p class="label muted">${esc(L.meta)}</p>
+          </div>
+          <div class="work-item__body">
+${SHOW_IMAGES.letricia ? `            <img class="work-item__img" src="${root}assets/img/letricia-store.jpg" alt="${esc(L.imageAlt)}" width="954" height="668" loading="lazy" decoding="async">
+` : ''}            <p class="h3 work-item__lead">${esc(L.lead)}</p>
+            <p class="label muted">${esc(L.whatLabel)}</p>
+            <ul class="dash-list body">
+${L.bullets.map((b) => `              <li>${esc(b)}</li>`).join('\n')}
+            </ul>
+            <p><a class="text-link" href="${LETRICIA}" target="_blank" rel="noopener">${esc(L.link)} ↗</a></p>
+          </div>
         </li>
-        <li class="work-card">
-          <p class="label work-card__tag">${esc(W.tagPractice)}</p>
-          <h2 class="h2 h2--small">${esc(A.title)}</h2>
-          <p class="label muted">${esc(A.meta)}</p>
-          <p class="body work-card__lead">${esc(A.lead)}</p>
-          <p class="body muted">${esc(A.text)}</p>
-          <p class="work-card__action"><a class="btn btn--secondary" href="${root}demo/onboarding/${isPt ? '?lang=pt' : ''}">${esc(A.demo)} →</a></p>
+        <li class="work-item">
+          <div class="work-item__head">
+            <p class="label work-item__index"><span>02</span> ${esc(W.tagPractice)}</p>
+            <h2 class="h2 work-item__title">${esc(A.title)}</h2>
+            <p class="label muted">${esc(A.meta)}</p>
+          </div>
+          <div class="work-item__body">
+            <picture><source srcset="${root}demo/onboarding/img/make-scenario.webp" type="image/webp"><img class="work-item__img work-item__img--wide" src="${root}demo/onboarding/img/make-scenario.png" alt="${esc(A.imageAlt)}" width="1568" height="426" loading="lazy" decoding="async"></picture>
+            <p class="h3 work-item__lead">${esc(A.lead)}</p>
+            <p class="body muted">${esc(A.text)}</p>
+            <p><a class="text-link" href="${root}demo/onboarding/${isPt ? '?lang=pt' : ''}">${esc(A.demo)} →</a></p>
+          </div>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 

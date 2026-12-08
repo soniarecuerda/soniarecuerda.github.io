@@ -19,7 +19,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css">
-<link rel="stylesheet" href="../../assets/css/site.css?v=2a569f38">
+<link rel="stylesheet" href="../../assets/css/site.css?v=6456c257">
 <script src="../../assets/js/site.js?v=b1737b64" defer></script>
 </head>
 <body id="top" class="page-work">
@@ -53,32 +53,41 @@
     </div>
   </section>
 
-  <section class="section work-grid-wrap" aria-label="Trabalho">
+  <section class="work-list-wrap" aria-label="Trabalho">
     <div class="container">
-      <ul class="work-grid">
-        <li class="work-card">
-          <p class="label work-card__tag work-card__tag--real">Projeto real</p>
-          <h2 class="h2 h2--small">Letrícia: loja virtual para uma marca de cerâmica feita à mão</h2>
-          <p class="label muted">Brasil · Marca da qual faço parte · 2026</p>
-          <p class="body work-card__lead">Migrei a loja virtual da marca do Squarespace para a Nuvemshop, uma plataforma feita para o e-commerce brasileiro, e redesenhei tudo do zero.</p>
-          <p class="label muted">O que eu fiz</p>
-          <ul class="dash-list body">
-            <li>Pesquisa e escolha da plataforma (Squarespace, Shopify, Nuvemshop)</li>
-            <li>Design da loja, navegação e páginas de produto: pronta entrega, por encomenda, quem faz, como encomendar</li>
-            <li>Políticas da loja definidas com a marca: prazos de entrega, trocas e devoluções, peças personalizadas</li>
-            <li>Migração do domínio com configuração de DNS e redirecionamentos 301 para manter os links funcionando, além de revisão no Google Search Console</li>
-          </ul>
-          <p class="work-card__action"><a class="btn btn--secondary" href="https://letricia.com.br" target="_blank" rel="noopener">Visitar a loja ↗</a></p>
+      <ol class="work-list">
+        <li class="work-item">
+          <div class="work-item__head">
+            <p class="label work-item__index"><span>01</span> Projeto real</p>
+            <h2 class="h2 work-item__title">Letrícia: loja virtual para uma marca de cerâmica feita à mão</h2>
+            <p class="label muted">Brasil · Marca da qual faço parte · 2026</p>
+          </div>
+          <div class="work-item__body">
+            <p class="h3 work-item__lead">Migrei a loja virtual da marca do Squarespace para a Nuvemshop, uma plataforma feita para o e-commerce brasileiro, e redesenhei tudo do zero.</p>
+            <p class="label muted">O que eu fiz</p>
+            <ul class="dash-list body">
+              <li>Pesquisa e escolha da plataforma (Squarespace, Shopify, Nuvemshop)</li>
+              <li>Design da loja, navegação e páginas de produto: pronta entrega, por encomenda, quem faz, como encomendar</li>
+              <li>Políticas da loja definidas com a marca: prazos de entrega, trocas e devoluções, peças personalizadas</li>
+              <li>Migração do domínio com configuração de DNS e redirecionamentos 301 para manter os links funcionando, além de revisão no Google Search Console</li>
+            </ul>
+            <p><a class="text-link" href="https://letricia.com.br" target="_blank" rel="noopener">Visitar a loja ↗</a></p>
+          </div>
         </li>
-        <li class="work-card">
-          <p class="label work-card__tag">Projeto de prática</p>
-          <h2 class="h2 h2--small">Automação de onboarding com ferramentas no-code</h2>
-          <p class="label muted">Airtable · Make · Gmail · Asana · Dados de teste · 2026</p>
-          <p class="body work-card__lead">Uma nova contratação registrada no Airtable dispara, via Make, um e-mail de boas-vindas no Gmail, uma tarefa de onboarding no Asana e uma atualização de status.</p>
-          <p class="body muted">Parte de como conduzi o recrutamento e o onboarding remotos de 20 a 50 voluntários. Funciona apenas com dados de teste.</p>
-          <p class="work-card__action"><a class="btn btn--secondary" href="../../demo/onboarding/?lang=pt">Testar a demo interativa →</a></p>
+        <li class="work-item">
+          <div class="work-item__head">
+            <p class="label work-item__index"><span>02</span> Projeto de prática</p>
+            <h2 class="h2 work-item__title">Automação de onboarding com ferramentas no-code</h2>
+            <p class="label muted">Airtable · Make · Gmail · Asana · Dados de teste · 2026</p>
+          </div>
+          <div class="work-item__body">
+            <picture><source srcset="../../demo/onboarding/img/make-scenario.webp" type="image/webp"><img class="work-item__img work-item__img--wide" src="../../demo/onboarding/img/make-scenario.png" alt="O cenário no Make: gatilho do Airtable, e-mail de boas-vindas no Gmail, tarefa no Asana e atualização de status" width="1568" height="426" loading="lazy" decoding="async"></picture>
+            <p class="h3 work-item__lead">Uma nova contratação registrada no Airtable dispara, via Make, um e-mail de boas-vindas no Gmail, uma tarefa de onboarding no Asana e uma atualização de status.</p>
+            <p class="body muted">Parte de como conduzi o recrutamento e o onboarding remotos de 20 a 50 voluntários. Funciona apenas com dados de teste.</p>
+            <p><a class="text-link" href="../../demo/onboarding/?lang=pt">Testar a demo interativa →</a></p>
+          </div>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
