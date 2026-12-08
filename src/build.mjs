@@ -31,26 +31,30 @@ function buildFonts() {
     ['@fontsource/dm-sans', '400.css'],
     ['@fontsource/dm-sans', '500.css'],
     ['@fontsource/dm-sans', '600.css'],
-    ['@fontsource-variable/archivo', 'wdth.css'],
   ];
   const fontsDir = join(ROOT, 'assets/fonts');
   mkdirSync(fontsDir, { recursive: true });
-  let css = '/* Self-hosted fonts (Newsreader, DM Sans, Archivo) from Fontsource, SIL Open Font License. */\n';
+  let css = '/* Self-hosted fonts (Newsreader, DM Sans, Archivo Condensed) from Fontsource, SIL Open Font License. */\n';
   for (const [pkg, file] of sources) {
     const pkgDir = dirname(require.resolve(`${pkg}/package.json`));
     const raw = readFileSync(join(pkgDir, file), 'utf8');
     const blocks = raw.split('@font-face').slice(1);
     for (const b of blocks) {
-      const m = b.match(/url\(\.\/files\/([^)]+?-(latin|latin-ext)-(?:\d+|wdth)-normal\.woff2)\)/);
+      const m = b.match(/url\(\.\/files\/([^)]+?-(latin|latin-ext)-\d+-normal\.woff2)\)/);
       if (!m) continue; // skip cyrillic, vietnamese, etc.
       const woff2 = m[1];
       copyFileSync(join(pkgDir, 'files', woff2), join(fontsDir, woff2));
       const body = b
-        .replace(/src:[^;]+;/, `src: url(../fonts/${woff2}) format('woff2');`).replace("'Archivo Variable'", "'Archivo'")
+        .replace(/src:[^;]+;/, `src: url(../fonts/${woff2}) format('woff2');`)
         .replace(/\/\*[^*]*\*\//g, '')
         .trim();
       css += `@font-face ${body}\n`;
     }
+  }
+  // Hero and Work titles: a static cut of Archivo at width 62 and weight 800, made once from the variable
+  // font with fontTools (varLib.instancer), so every browser draws the same letters without stretching.
+  for (const sub of ['latin', 'latin-ext']) {
+    css += `@font-face { font-family: 'Archivo Condensed'; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/archivo-condensed-800-${sub}.woff2) format('woff2');${sub === 'latin-ext' ? ' unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;' : ''} }\n`;
   }
   writeFileSync(join(ROOT, 'assets/css/fonts.css'), css);
 }
@@ -120,7 +124,7 @@ ${INDEXABLE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonic
 <meta name="twitter:card" content="summary_large_image">
 ${extra}<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/archivo-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/fonts.css">
 <link rel="stylesheet" href="${root}assets/css/site.css?v=${ASSET_V.css}">
 <script src="${root}assets/js/site.js?v=${ASSET_V.js}" defer></script>
