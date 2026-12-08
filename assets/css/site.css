@@ -1261,3 +1261,25 @@ a {
     padding: 20px 0 22px;
   }
 }
+
+/* variant A: blue background kept on "I'm hiring", square, inside the lines */
+.doors--a .door--primary {
+  padding-left: 32px;
+  background: var(--blue);
+  color: var(--paper);
+}
+.doors--a .door--primary:hover { background: var(--blue-dark); color: var(--paper); }
+.doors--a .door--primary .door__kicker,
+.doors--a .door--primary .door__cta,
+.doors--a .door--primary .door__text { color: var(--paper); }
+/* variant B: "I'm hiring" as a blue pill with white text */
+.doors--b .door--primary .door__kicker {
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--paper);
+}
+@media (max-width: 640px) {
+  .doors--a .door--primary { padding: 20px 18px 22px; }
+}
