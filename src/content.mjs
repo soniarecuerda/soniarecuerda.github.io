@@ -280,7 +280,7 @@ export const content = {
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',
-      credits: 'Website designed by Sònia Recuerda with Claude · Illustrations by Letícia Naves',
+      credits: 'Website designed by Sònia Recuerda · Illustrations by Letícia Naves',
       top: 'Back to top',
     },
   },
@@ -540,7 +540,7 @@ export const content = {
     },
     footer: {
       copy: '© 2026 Sònia Recuerda',
-      credits: 'Site desenhado por Sònia Recuerda com Claude · Ilustrações de Letícia Naves',
+      credits: 'Site desenhado por Sònia Recuerda · Ilustrações de Letícia Naves',
       top: 'Voltar ao topo',
     },
   },

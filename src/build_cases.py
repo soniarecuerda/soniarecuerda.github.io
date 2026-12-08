@@ -165,7 +165,7 @@ def page(i, c):
   <p>Tools: {e(c['tools'])}</p>
   <a class="next" href="../{nxt['slug']}/">Next case: {e(nxt['name'])} →</a>
 </footer>
-<p class="site-footer__credits case__credits">Website designed by Sònia Recuerda with Claude · Illustrations by Letícia Naves</p>
+<p class="site-footer__credits case__credits">Website designed by Sònia Recuerda · Illustrations by Letícia Naves</p>
 </div>
 </main>
 <script>
