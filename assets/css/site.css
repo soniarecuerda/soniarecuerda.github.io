@@ -1039,3 +1039,165 @@ a {
   .h2 { font-size: clamp(30px, 8.5vw, 38px); line-height: 1.08; }
   #contact-title { font-size: clamp(40px, 12vw, 52px); }
 }
+
+/* ---------- work page (8/12) ---------- */
+.site-nav a[aria-current='page'] {
+  color: var(--blue);
+}
+.services__more {
+  margin-top: 56px;
+}
+.work-intro {
+  padding-top: clamp(56px, 8.333vw, 120px);
+  padding-bottom: clamp(48px, 6vw, 88px);
+}
+.work-intro__title {
+  max-width: 1000px;
+  margin-top: 16px;
+}
+.work-intro__lead {
+  max-width: 736px;
+  margin-top: 32px;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fbfaf7;
+}
+.work-card__tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--ink);
+}
+.work-card__tag--real {
+  background: var(--mustard-soft);
+}
+.work-card__img {
+  width: 100%;
+  border-radius: 8px;
+  background: var(--line);
+}
+.work-card__lead {
+  color: var(--ink);
+}
+.work-card__action {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.work-cta {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+.work-cta .contact__text {
+  max-width: 760px;
+}
+.work-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn--outline-light {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+.btn--outline-light:hover {
+  background: var(--paper);
+  color: var(--blue);
+}
+@media (max-width: 900px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .work-intro {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .work-intro__title {
+    font-size: clamp(36px, 10.5vw, 46px);
+    line-height: 1;
+  }
+  .work-intro__lead {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .work-card {
+    padding: 24px 20px;
+  }
+  .services__more {
+    margin-top: 40px;
+  }
+  .services__more .btn,
+  .work-card__action .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ---------- mobile reading fixes, round 2 (8/12, mobile only) ----------
+   Text on phones read as thin and grey: slightly larger body text, normal
+   letter-spacing, darker secondary text and more space between lines. */
+@media (max-width: 640px) {
+  :root {
+    --muted: #46443f;
+    --section-y: 56px;
+  }
+  body,
+  .body {
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+  .h3 {
+    letter-spacing: -0.01em;
+  }
+  .label {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+  }
+  .site-header__role {
+    font-size: 11px;
+  }
+  .exp {
+    padding: 24px 0 28px;
+  }
+  .exp .h3 {
+    font-size: 20px;
+  }
+  .service-list {
+    gap: 28px;
+  }
+  .map__card {
+    margin-top: 20px;
+  }
+  .about__text {
+    gap: 20px;
+  }
+  .contact__inner {
+    gap: 40px;
+  }
+  .btn {
+    padding: 15px 22px;
+  }
+}
+.work-grid-wrap {
+  border-top: 0;
+  padding-top: 0;
+}
+@media (max-width: 640px) {
+  .work-card .h2--small {
+    font-size: 26px;
+  }
+}

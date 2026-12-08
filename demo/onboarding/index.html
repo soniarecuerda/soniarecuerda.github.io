@@ -65,7 +65,7 @@
 <body>
 <main class="demo">
   <div class="container">
-    <a class="back body" id="back" href="../../">← Sònia Recuerda</a>
+    <a class="back body" id="back" href="../../work/">← Sònia Recuerda · Work</a>
     <a class="lang" id="lang" href="?lang=pt">Português</a>
 
     <div class="demo__intro">
@@ -175,7 +175,7 @@
     document.querySelectorAll('[data-t-alt]').forEach(function (el) { var v = T.pt[el.getAttribute('data-t-alt')]; if (v) el.alt = v; });
     document.getElementById('lang').textContent = T.pt.langLink;
     document.getElementById('lang').href = '?lang=en';
-    document.getElementById('back').href = '../../pt/';
+    document.getElementById('back').href = '../../pt/work/'; document.getElementById('back').textContent = '← Sònia Recuerda · Trabalho';
   }
   var waitingHTML = '<p class="empty">' + esc(lang === 'pt' ? T.pt.waiting : 'Waiting for a run…') + '</p>';
 

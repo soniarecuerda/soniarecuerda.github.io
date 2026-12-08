@@ -68,7 +68,7 @@ export const content = {
       caseLabel: 'Read the case',
       defaultTitle: 'Eight countries, four working languages',
       defaultText:
-        'From community programmes in Mozambique and Burkina Faso to remote recruitment for a team in France. Click a highlighted country to read the case.',
+        'From community programmes in Mozambique and Burkina Faso to remote recruitment for a team in France. Tap a country to see what I did there.',
       countries: {
         burkina: {
           name: 'Burkina Faso',
@@ -123,6 +123,7 @@ export const content = {
     services: {
       label: 'How I can help',
       title: 'What I can take off your plate',
+      more: 'See examples of my work',
       items: [
         {
           title: 'Planning and coordination',
@@ -149,6 +150,19 @@ export const content = {
           text: 'Survey design, sampling, data collection on KoboToolbox and clear analysis to support decisions.',
         },
       ],
+    },
+    workPage: {
+      title: 'Work · Sònia Recuerda',
+      description: 'Selected work by Sònia Recuerda: an online store migration for a ceramics brand and an onboarding automation built with no-code tools.',
+      label: 'Work',
+      heading: 'Things I have built and run',
+      lead: 'A few pieces of work you can open and look at. More will be added as they are finished.',
+      tagReal: 'Real project',
+      tagPractice: 'Practice project',
+      ctaTitle: 'Want something like this for your team?',
+      ctaText: 'Tell me what you need and I will get back to you within two working days.',
+      ctaBtn: 'Get in touch',
+      back: 'Back to home',
     },
     work: {
       label: 'Samples and side projects',
@@ -184,49 +198,41 @@ export const content = {
       items: [
         {
           meta: 'MSF · Burkina Faso · 2026',
-          caseLink: { href: 'cases/burkina-faso/' },
           role: 'Community Engagement, Social Work & Health Promotion Manager',
           text: 'Médecins Sans Frontières (MSF). Ran the community engagement, health promotion and social work department of a hospital project: a team of 12 and four local partner associations, whose activities reached nearly 10,000 people in seven months. Planned and monitored the strategy with weekly to quarterly reporting, wrote a budgeted scale-up proposal that was approved, and set up a patient satisfaction survey from scratch.',
         },
         {
           meta: 'MSF · Mozambique · 2025',
-          caseLink: { href: 'cases/mozambique/' },
           role: 'Community Engagement & Health Promotion Manager',
           text: 'Médecins Sans Frontières (MSF). Managed a team of 39 people across three districts, led the emergency response for internally displaced people and the handover of 135 community health workers to the Ministry of Health, with processes, tools and training materials documented.',
         },
         {
           meta: 'Remote · 2024–2025',
-          caseLink: { href: 'cases/france/' },
           role: 'Recruitment officer',
           text: "Refugee Women's Centre, a grassroots organisation supporting displaced women in France. Ran the full recruitment and onboarding cycle for 20–50 volunteers remotely, across time zones.",
         },
         {
           meta: 'France · 2023',
-          caseLink: { href: 'cases/france/' },
           role: 'Humanitarian worker',
           text: "Refugee Women's Centre, in Calais and Grande-Synthe. Shelter coordination, protection case follow-up with a KoboToolbox case database, and distributions.",
         },
         {
           meta: 'MPDL · Colombia · 2023–2024',
-          caseLink: { href: 'cases/colombia/' },
           role: 'Project Administration Support Officer',
           text: "Movimiento por la Paz (MPDL). An AECID-funded women's economic autonomy project in Tumaco: follow-up with community organisations, administration and logistics, and support to donor reporting.",
         },
         {
           meta: 'Providens · Brazil · 2024',
-          caseLink: { href: 'cases/brazil/' },
           role: 'Assistant project manager',
           text: 'A municipal social programme in Belo Horizonte: activity and budget tracking, progress reports and activity design.',
         },
         {
           meta: 'TETO · Brazil · 2022–2023',
-          caseLink: { href: 'cases/brazil/' },
           role: 'Community engagement coordinator',
           text: 'TETO Brasil, an NGO working in informal settlements. Coordinated participatory diagnostics in Belo Horizonte: data collection, volunteer mobilisation and reports.',
         },
         {
           meta: 'Spain · 2017–2022',
-          caseLink: { href: 'cases/spain/' },
           role: 'Project manager and social projects',
           text: 'Project manager at Fundació Pere Tarrés (2021–2022): a municipally funded social project, with team management, onboarding, purchasing, invoices and audit documentation. Before that, the Spanish Red Cross and Cerdanyola city council, in the Barcelona area.',
         },
@@ -322,7 +328,7 @@ export const content = {
       caseLabel: 'Ler o caso (em inglês)',
       defaultTitle: 'Oito países, quatro idiomas de trabalho',
       defaultText:
-        'De programas comunitários em Moçambique e Burkina Faso ao recrutamento remoto para uma equipe na França. Clique em um país destacado para ler o caso.',
+        'De programas comunitários em Moçambique e Burkina Faso ao recrutamento remoto para uma equipe na França. Toque em um país para ver o que fiz lá.',
       countries: {
         burkina: {
           name: 'Burkina Faso',
@@ -377,6 +383,7 @@ export const content = {
     services: {
       label: 'Como posso ajudar',
       title: 'O que posso tirar das suas mãos',
+      more: 'Ver exemplos do meu trabalho',
       items: [
         {
           title: 'Planejamento e coordenação',
@@ -403,6 +410,19 @@ export const content = {
           text: 'Desenho de pesquisas, amostragem, coleta de dados no KoboToolbox e análises claras para apoiar decisões.',
         },
       ],
+    },
+    workPage: {
+      title: 'Trabalho · Sònia Recuerda',
+      description: 'Trabalhos de Sònia Recuerda: a migração da loja virtual de uma marca de cerâmica e uma automação de onboarding com ferramentas no-code.',
+      label: 'Trabalho',
+      heading: 'Coisas que construí e coloquei para funcionar',
+      lead: 'Alguns trabalhos que você pode abrir e explorar. Novos exemplos entram aqui assim que estiverem prontos.',
+      tagReal: 'Projeto real',
+      tagPractice: 'Projeto de prática',
+      ctaTitle: 'Quer algo assim para a sua equipe?',
+      ctaText: 'Me conte do que você precisa e eu respondo em até dois dias úteis.',
+      ctaBtn: 'Entrar em contato',
+      back: 'Voltar ao início',
     },
     work: {
       label: 'Exemplos e projetos paralelos',
@@ -438,49 +458,41 @@ export const content = {
       items: [
         {
           meta: 'MSF · Burkina Faso · 2026',
-          caseLink: { href: 'cases/burkina-faso/' },
           role: 'Gerente de engajamento comunitário, serviço social e promoção da saúde',
           text: 'Médicos Sem Fronteiras (MSF). Gerenciei o departamento de engajamento comunitário, promoção da saúde e serviço social de um projeto hospitalar: uma equipe de 12 pessoas e quatro associações locais parceiras, cujas atividades alcançaram quase 10.000 pessoas em sete meses. Planejei e monitorei a estratégia com relatórios semanais a trimestrais, redigi uma proposta orçada de ampliação que foi aprovada e montei do zero uma pesquisa de satisfação de pacientes.',
         },
         {
           meta: 'MSF · Moçambique · 2025',
-          caseLink: { href: 'cases/mozambique/' },
           role: 'Gerente de engajamento comunitário e promoção da saúde',
           text: 'Médicos Sem Fronteiras (MSF). Gerenciei uma equipe de 39 pessoas em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência de 135 agentes comunitários de saúde para o Ministério da Saúde, com processos, ferramentas e materiais de formação documentados.',
         },
         {
           meta: 'Remoto · 2024–2025',
-          caseLink: { href: 'cases/france/' },
           role: 'Responsável de recrutamento',
           text: "Refugee Women's Centre, organização de base que apoia mulheres deslocadas na França. Conduzi todo o ciclo de recrutamento e onboarding de 20 a 50 voluntários à distância, em diferentes fusos horários.",
         },
         {
           meta: 'França · 2023',
-          caseLink: { href: 'cases/france/' },
           role: 'Trabalhadora humanitária',
           text: "Refugee Women's Centre, em Calais e Grande-Synthe. Coordenação de abrigos, acompanhamento de casos de proteção com uma base de dados no KoboToolbox e distribuições.",
         },
         {
           meta: 'MPDL · Colômbia · 2023–2024',
-          caseLink: { href: 'cases/colombia/' },
           role: 'Project Administration Support Officer (apoio à gestão administrativa do projeto)',
           text: 'Movimiento por la Paz (MPDL). Um projeto de autonomia econômica das mulheres em Tumaco, financiado pela AECID: acompanhamento das organizações comunitárias, administração e logística, e apoio aos relatórios para o financiador.',
         },
         {
           meta: 'Providens · Brasil · 2024',
-          caseLink: { href: 'cases/brazil/' },
           role: 'Gerente assistente de projeto',
           text: 'Um programa social municipal em Belo Horizonte: acompanhamento de atividades e orçamento, relatórios de progresso e desenho de atividades.',
         },
         {
           meta: 'TETO · Brasil · 2022–2023',
-          caseLink: { href: 'cases/brazil/' },
           role: 'Coordenadora de engajamento comunitário',
           text: 'TETO Brasil, ONG que atua em assentamentos informais. Coordenei diagnósticos participativos em Belo Horizonte: coleta de dados, mobilização de voluntários e relatórios.',
         },
         {
           meta: 'Espanha · 2017–2022',
-          caseLink: { href: 'cases/spain/' },
           role: 'Gerente de projeto e projetos sociais',
           text: 'Gerente de projeto na Fundació Pere Tarrés (2021–2022): um projeto social financiado pela prefeitura, com gestão de equipe, onboarding, compras, notas fiscais e documentação para auditoria. Antes, a Cruz Vermelha Espanhola e a prefeitura de Cerdanyola, na região de Barcelona.',
         },
