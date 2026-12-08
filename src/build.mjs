@@ -149,26 +149,13 @@ ${siteHeader(c, { homeHref: '../', workHref: './', enHref: isPt ? '../../work/' 
             <p class="label muted">${esc(L.meta)}</p>
           </div>
           <div class="work-item__body">
-${SHOW_IMAGES.letricia ? `            <img class="work-item__img" src="${root}assets/img/letricia-store.jpg" alt="${esc(L.imageAlt)}" width="954" height="668" loading="lazy" decoding="async">
+${SHOW_IMAGES.letricia ? `            <picture><source srcset="${root}assets/img/letricia-store.webp" type="image/webp"><img class="work-item__img" src="${root}assets/img/letricia-store.jpg" alt="${esc(L.imageAlt)}" width="790" height="525" loading="lazy" decoding="async"></picture>
 ` : ''}            <p class="h3 work-item__lead">${esc(L.lead)}</p>
             <p class="label muted">${esc(L.whatLabel)}</p>
             <ul class="dash-list body">
 ${L.bullets.map((b) => `              <li>${esc(b)}</li>`).join('\n')}
             </ul>
             <p><a class="text-link" href="${LETRICIA}" target="_blank" rel="noopener">${esc(L.link)} ↗</a></p>
-          </div>
-        </li>
-        <li class="work-item">
-          <div class="work-item__head">
-            <p class="label work-item__index"><span>02</span> ${esc(W.tagPractice)}</p>
-            <h2 class="h2 work-item__title">${esc(A.title)}</h2>
-            <p class="label muted">${esc(A.meta)}</p>
-          </div>
-          <div class="work-item__body">
-            <picture><source srcset="${root}demo/onboarding/img/make-scenario.webp" type="image/webp"><img class="work-item__img work-item__img--wide" src="${root}demo/onboarding/img/make-scenario.png" alt="${esc(A.imageAlt)}" width="1568" height="426" loading="lazy" decoding="async"></picture>
-            <p class="h3 work-item__lead">${esc(A.lead)}</p>
-            <p class="body muted">${esc(A.text)}</p>
-            <p><a class="text-link" href="${root}demo/onboarding/${isPt ? '?lang=pt' : ''}">${esc(A.demo)} →</a></p>
           </div>
         </li>
       </ol>
@@ -429,7 +416,7 @@ mkdirSync(join(ROOT, 'pt/work'), { recursive: true });
 writeFileSync(join(ROOT, 'pt/work/index.html'), workPage(content.pt));
 // robots.txt and sitemap.xml (pages stay out of search results while INDEXABLE is false, through the noindex tag)
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/pt/', '/work/', '/pt/work/', '/demo/onboarding/'];
+const urls = ['/', '/pt/', '/work/', '/pt/work/'];
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(
   join(ROOT, 'sitemap.xml'),

@@ -8,7 +8,7 @@ export const LETRICIA = 'https://letricia.com.br';
 export const WEB3FORMS_KEY = 'aad90e45-6cc6-451f-a50d-b2484576caac';
 
 // Images are hidden until Sònia sends them (photo and Letrícia store screenshot).
-export const SHOW_IMAGES = { letricia: false, photo: true, aboutPhoto: 'assets/img/sonia-photo.jpg' }; // aboutPhoto: path under the site root (a .webp twin is used if present)
+export const SHOW_IMAGES = { letricia: true, photo: true, aboutPhoto: 'assets/img/sonia-photo.jpg' }; // aboutPhoto: path under the site root (a .webp twin is used if present)
 
 // Downloadable CV (path from the site root), or null to hide the button until the file is approved.
 export const CV_FILE = {
@@ -153,10 +153,10 @@ export const content = {
     },
     workPage: {
       title: 'Work · Sònia Recuerda',
-      description: 'Selected work by Sònia Recuerda: an online store migration for a ceramics brand and an onboarding automation built with no-code tools.',
+      description: 'Selected work by Sònia Recuerda, starting with the online store migration for Letrícia, a handmade ceramics brand.',
       label: 'Work',
       heading: 'Things I have built and run',
-      lead: 'A few pieces of work you can open and look at. More will be added as they are finished.',
+      lead: 'Work you can open and look at. More will be added as it is finished.',
       tagReal: 'Real project',
       tagPractice: 'Practice project',
       ctaTitle: 'Want something like this for your team?',
@@ -414,10 +414,10 @@ export const content = {
     },
     workPage: {
       title: 'Trabalho · Sònia Recuerda',
-      description: 'Trabalhos de Sònia Recuerda: a migração da loja virtual de uma marca de cerâmica e uma automação de onboarding com ferramentas no-code.',
+      description: 'Trabalhos de Sònia Recuerda, começando pela migração da loja virtual da Letrícia, uma marca de cerâmica feita à mão.',
       label: 'Trabalho',
       heading: 'Coisas que construí e coloquei para funcionar',
-      lead: 'Alguns trabalhos que você pode abrir e explorar. Novos exemplos entram aqui assim que estiverem prontos.',
+      lead: 'Trabalhos que você pode abrir e explorar. Novos exemplos entram aqui assim que estiverem prontos.',
       tagReal: 'Projeto real',
       tagPractice: 'Projeto de prática',
       ctaTitle: 'Quer algo assim para a sua equipe?',
