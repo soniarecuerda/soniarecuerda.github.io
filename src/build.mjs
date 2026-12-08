@@ -251,7 +251,7 @@ ${siteHeader(c, { homeHref: '', workHref: 'work/', enHref: isPt ? '../' : './', 
         </div>
 ${SHOW_IMAGES.photo ? `        <picture class="hero__illustration"><source srcset="${root}assets/img/sonia-illustration.webp" type="image/webp"><img src="${root}assets/img/sonia-illustration.png" alt="${esc(c.about.photoAlt)}" width="640" height="912" fetchpriority="high" decoding="async"></picture>
 ` : ''}      </div>
-      <nav class="doors" aria-label="${esc(c.hero.doorsLabel)}">
+      <nav class="doors doors--b" aria-label="${esc(c.hero.doorsLabel)}">
 ${c.hero.doors
   .map(
     (d, i) => `        <a class="door${i === 0 ? ' door--primary' : ''}" href="${d.href}">
