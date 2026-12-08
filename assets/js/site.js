@@ -1,29 +1,26 @@
-// Sònia Recuerda · small interactions: mobile menu, experience map, contact form.
+// Sònia Recuerda · small interactions: filters, experience map, contact form.
 (function () {
   'use strict';
 
-  // ---------- mobile menu ----------
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('site-nav');
-  if (toggle && nav) {
-    var setOpen = function (open) {
-      nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
-    };
-    toggle.addEventListener('click', function () {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  // ---------- filters (experience and work) and "show more roles" ----------
+  document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+    var tabs = scope.querySelectorAll('[data-filter]');
+    var moreBtn = scope.querySelector('[data-more]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        scope.setAttribute('data-active', t.getAttribute('data-filter'));
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
+      });
     });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  }
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        var open = scope.getAttribute('data-collapsed') === 'true';
+        scope.setAttribute('data-collapsed', open ? 'false' : 'true');
+        moreBtn.setAttribute('aria-expanded', String(open));
+        moreBtn.textContent = open ? moreBtn.dataset.labelLess : moreBtn.dataset.labelMore;
+      });
+    }
+  });
 
   // ---------- map ----------
   var map = document.querySelector('[data-map]');
@@ -63,6 +60,7 @@
       b.addEventListener('click', function () { open(key); });
       b.addEventListener('mouseenter', function () { select(key); });
     });
+    select('burkina');
   }
 
   // ---------- contact form (sent through Web3Forms; Sònia's address is never in the page) ----------
@@ -109,6 +107,8 @@
         .then(function (json) {
           if (json && json.success) {
             form.reset();
+            var first = form.querySelector('input[name="reason"]');
+            if (first) first.checked = true;
             fields.forEach(function (el) { el.removeAttribute('aria-invalid'); });
             setStatus(form.dataset.success, 'success');
           } else {

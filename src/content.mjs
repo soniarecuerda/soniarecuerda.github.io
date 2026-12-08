@@ -547,3 +547,116 @@ export const content = {
     },
   },
 };
+
+// ---------- editorial layout (December 2026) ----------
+// Extra text used by the editorial design: short role cards, filters and sidebars.
+
+// Work page: projects that are ready but switched off until Sònia says so.
+export const WORK_SHOW = { automation: false, sempreViva: false };
+
+// Order of the roles in the experience list. The first five are shown, the rest open with "Show more".
+export const EXP_ORDER = [0, 1, 2, 4, 5, 3, 6, 7];
+export const EXP_VISIBLE = 5;
+
+export const editorial = {
+  en: {
+    getInTouch: 'Get in touch',
+    home: 'Home',
+    hero: {
+      open: 'Open to full-time and contractor roles, and to project-based support.',
+      foot: ['Project & Operations Manager', 'Remote from Brazil · UTC-3', 'EN · PT · ES · FR'],
+      illustrationAlt: "Illustration of Sònia at her laptop saying: Hi, I'm Sònia. Welcome!",
+    },
+    exp: {
+      filters: [['all', 'All'], ['hum', 'Humanitarian'], ['social', 'Social projects']],
+      filterLabel: 'Filter roles',
+      more: (n, where) => `Show ${n} more roles (${where}) ↓`,
+      less: 'Show fewer roles ↑',
+      items: [
+        { org: 'Médecins Sans Frontières', where: 'Burkina Faso', years: '2026', kind: 'hum', short: 'Ran the community engagement, health promotion and social work department of a hospital project, with a team of 12 and four local partner associations. Wrote a budgeted scale-up proposal that was approved.', facts: ['Team of 12', 'Nearly 10,000 people reached in seven months', 'Patient satisfaction survey'] },
+        { org: 'Médecins Sans Frontières', where: 'Mozambique', years: '2025', kind: 'hum', short: 'Managed a team across three districts, led the emergency response for internally displaced people and the handover of community health workers to the Ministry of Health.', facts: ['Team of 39', '135 health workers handed over', 'Processes documented'] },
+        { org: "Refugee Women's Centre", where: 'Remote', years: '2024–2025', kind: 'hum', short: 'Ran the full recruitment and onboarding cycle for volunteers of a grassroots organisation in France, remotely and across time zones.', facts: ['20–50 volunteers', 'Recruitment and onboarding'] },
+        { org: "Refugee Women's Centre", where: 'France', years: '2023', kind: 'hum', short: 'In Calais and Grande-Synthe: shelter coordination, protection case follow-up with a KoboToolbox case database, and distributions.' },
+        { org: 'Movimiento por la Paz (MPDL)', where: 'Colombia', years: '2023–2024', kind: 'hum', short: "An AECID-funded women's economic autonomy project in Tumaco: follow-up with community organisations, administration and logistics, and support to donor reporting." },
+        { org: 'Providens', where: 'Brazil', years: '2024', kind: 'social' },
+        { org: 'TETO Brasil', where: 'Brazil', years: '2022–2023', kind: 'social', short: 'An NGO working in informal settlements. Coordinated participatory diagnostics in Belo Horizonte: data collection, volunteer mobilisation and reports.' },
+        { org: 'Fundació Pere Tarrés and others', where: 'Spain', years: '2017–2022', kind: 'social' },
+      ],
+    },
+    side: {
+      openTitle: 'Open to',
+      openText: 'Full-time and contractor roles in project and operations, and project-based support.',
+      alsoIn: 'Also in',
+      langTitle: 'Languages',
+      langs: [['Spanish, Catalan', 'Native'], ['Portuguese', 'C2'], ['English', 'C1'], ['French', 'B2']],
+      toolsTitle: 'Tools',
+      tools: 'Excel, Power BI, ERP systems, SharePoint, Asana, Trello, Notion, Airtable, Make, Google Workspace, Microsoft 365, KoboToolbox, STATA',
+    },
+    help: 'Six things I do well, whether you need someone on the team or a hand with a single project.',
+    contact: { carAlt: 'Illustration of Sònia driving a 4x4' },
+    work: {
+      filters: [['all', 'All'], ['real', 'Real projects'], ['practice', 'Practice projects']],
+      letriciaMeta: ['Brazil', 'A brand I co-run', '2026'],
+      letriciaFacts: ['Nuvemshop', 'DNS', 'Search Console'],
+      autoMeta: ['Test data', '2026'],
+      autoFacts: ['Airtable', 'Make', 'Gmail', 'Asana'],
+      sempre: { meta: ['Fictional data', 'In progress'], title: 'Sempre-Viva Trail: planning a mountain race', text: 'Project plan, budget, risks and volunteer coordination for a fictional trail race. Coming soon.', soon: 'Coming soon' },
+      skillsTitle: 'Skills in these projects',
+      skills: ['E-commerce', 'Platform migration', 'Process design', 'Documentation'],
+      skillsAll: ['Process design', 'Automation', 'Onboarding', 'E-commerce', 'Documentation'],
+      expTitle: 'Looking for experience?',
+      expText: 'Roles with MSF, MPDL and others are on the home page.',
+      expLink: 'See experience',
+    },
+  },
+  pt: {
+    getInTouch: 'Entrar em contato',
+    home: 'Início',
+    hero: {
+      open: 'Aberta a vagas CLT ou PJ e a apoio por projeto.',
+      foot: ['Gestora de Projetos e Operações', 'Remota a partir do Brasil · UTC-3', 'EN · PT · ES · FR'],
+      illustrationAlt: "Ilustração da Sònia no notebook, dizendo: Hi, I'm Sònia. Welcome!",
+    },
+    exp: {
+      filters: [['all', 'Todas'], ['hum', 'Humanitário'], ['social', 'Projetos sociais']],
+      filterLabel: 'Filtrar experiências',
+      more: (n, where) => `Ver mais ${n} experiências (${where}) ↓`,
+      less: 'Ver menos ↑',
+      items: [
+        { org: 'Médicos Sem Fronteiras', where: 'Burkina Faso', years: '2026', kind: 'hum', short: 'Gerenciei o departamento de engajamento comunitário, promoção da saúde e serviço social de um projeto hospitalar, com uma equipe de 12 pessoas e quatro associações locais parceiras. Redigi uma proposta orçada de ampliação que foi aprovada.', facts: ['Equipe de 12 pessoas', 'Quase 10.000 pessoas alcançadas em sete meses', 'Pesquisa de satisfação de pacientes'] },
+        { org: 'Médicos Sem Fronteiras', where: 'Moçambique', years: '2025', kind: 'hum', short: 'Gerenciei uma equipe em três distritos, liderei a resposta de emergência para pessoas deslocadas internas e a transferência dos agentes comunitários de saúde para o Ministério da Saúde.', facts: ['Equipe de 39 pessoas', '135 agentes de saúde transferidos', 'Processos documentados'] },
+        { org: "Refugee Women's Centre", where: 'Remoto', years: '2024–2025', kind: 'hum', short: 'Conduzi todo o ciclo de recrutamento e onboarding de voluntários de uma organização de base na França, à distância e em diferentes fusos horários.', facts: ['20 a 50 voluntários', 'Recrutamento e onboarding'] },
+        { org: "Refugee Women's Centre", where: 'França', years: '2023', kind: 'hum', short: 'Em Calais e Grande-Synthe: coordenação de abrigos, acompanhamento de casos de proteção com uma base de dados no KoboToolbox e distribuições.' },
+        { org: 'Movimiento por la Paz (MPDL)', where: 'Colômbia', years: '2023–2024', kind: 'hum', short: 'Um projeto de autonomia econômica das mulheres em Tumaco, financiado pela AECID: acompanhamento das organizações comunitárias, administração e logística, e apoio aos relatórios para o financiador.' },
+        { org: 'Providens', where: 'Brasil', years: '2024', kind: 'social' },
+        { org: 'TETO Brasil', where: 'Brasil', years: '2022–2023', kind: 'social', short: 'ONG que atua em assentamentos informais. Coordenei diagnósticos participativos em Belo Horizonte: coleta de dados, mobilização de voluntários e relatórios.' },
+        { org: 'Fundació Pere Tarrés e outros', where: 'Espanha', years: '2017–2022', kind: 'social' },
+      ],
+    },
+    side: {
+      openTitle: 'Aberta a',
+      openText: 'Vagas CLT ou PJ em projetos e operações, e apoio por projeto.',
+      alsoIn: 'Também em',
+      langTitle: 'Idiomas',
+      langs: [['Espanhol, catalão', 'Nativos'], ['Português', 'C2'], ['Inglês', 'C1'], ['Francês', 'B2']],
+      toolsTitle: 'Ferramentas',
+      tools: 'Excel, Power BI, sistemas ERP, SharePoint, Asana, Trello, Notion, Airtable, Make, Google Workspace, Microsoft 365, KoboToolbox, STATA',
+    },
+    help: 'Seis coisas que faço bem, seja como parte da equipe ou dando uma mão em um único projeto.',
+    contact: { carAlt: 'Ilustração da Sònia dirigindo um 4x4' },
+    work: {
+      filters: [['all', 'Todos'], ['real', 'Projetos reais'], ['practice', 'Projetos de prática']],
+      letriciaMeta: ['Brasil', 'Marca da qual faço parte', '2026'],
+      letriciaFacts: ['Nuvemshop', 'DNS', 'Search Console'],
+      autoMeta: ['Dados de teste', '2026'],
+      autoFacts: ['Airtable', 'Make', 'Gmail', 'Asana'],
+      sempre: { meta: ['Dados fictícios', 'Em andamento'], title: 'Sempre-Viva Trail: planejamento de uma corrida de montanha', text: 'Plano de projeto, orçamento, riscos e coordenação de voluntários para uma corrida de trail fictícia. Em breve.', soon: 'Em breve' },
+      skillsTitle: 'Habilidades nestes projetos',
+      skills: ['E-commerce', 'Migração de plataforma', 'Desenho de processos', 'Documentação'],
+      skillsAll: ['Desenho de processos', 'Automação', 'Onboarding', 'E-commerce', 'Documentação'],
+      expTitle: 'Procurando experiência?',
+      expText: 'As experiências com MSF, MPDL e outras estão na página inicial.',
+      expLink: 'Ver experiência',
+    },
+  },
+};

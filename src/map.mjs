@@ -3,8 +3,8 @@
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
-import { feature, merge } from 'topojson-client';
+import { geoEquirectangular, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
 
 const require = createRequire(import.meta.url);
 const world = JSON.parse(readFileSync(require.resolve('world-atlas/countries-110m.json'), 'utf8'));
@@ -40,13 +40,15 @@ function escapeAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
+// Flat (equirectangular) map cropped from 78°N to 58°S, as in the editorial design.
 export function buildMapSvg({ title, desc }) {
-  const geoms = world.objects.countries.geometries.filter((g) => g.id !== '010'); // no Antarctica
-  const land = merge(world, geoms);
-  const projection = geoNaturalEarth1().fitWidth(WIDTH, land);
+  const W = WIDTH;
+  const H = 560;
+  const land = feature(world, world.objects.land);
+  const projection = geoEquirectangular().scale(W / (2 * Math.PI)).translate([W / 2, H / 2 + H * 0.08]);
   const path = geoPath(projection).digits(1);
-  const [, [, y1]] = path.bounds(land);
-  const height = Math.ceil(y1);
+  const top = Math.round(projection([0, 78])[1]);
+  const height = Math.round(projection([0, -58])[1]) - top;
 
   const features = feature(world, world.objects.countries).features;
   const countryPaths = Object.entries(ISO)
@@ -59,14 +61,16 @@ export function buildMapSvg({ title, desc }) {
     .join('');
 
   const [bx, by] = projection(BASE).map((v) => Math.round(v * 10) / 10);
+  // Where the "Today I live here" note goes, in % of the map box.
+  const here = { left: ((bx / W) * 100).toFixed(2), top: (((by - top) / height) * 100).toFixed(2) };
 
-  return (
-    `<svg class="map__svg" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="map-title map-desc" focusable="false">` +
+  const svg =
+    `<svg class="map__svg" viewBox="0 ${top} ${W} ${height}" role="img" aria-labelledby="map-title map-desc" focusable="false">` +
     `<title id="map-title">${escapeAttr(title)}</title>` +
     `<desc id="map-desc">${escapeAttr(desc)}</desc>` +
     `<path class="map__land" d="${path(land)}"/>` +
     `<g class="map__countries">${countryPaths}</g>` +
     `<circle class="map__base" cx="${bx}" cy="${by}" r="5"/>` +
-    `</svg>`
-  );
+    `</svg>`;
+  return { svg, here };
 }

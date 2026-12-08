@@ -14,4 +14,4 @@ npm install
 npm run build
 ```
 
-Fonts: Space Grotesk and DM Sans (SIL Open Font License), from Fontsource. Map: Natural Earth data through the world-atlas package.
+Fonts: Newsreader, DM Sans and Archivo (SIL Open Font License), from Fontsource. Map: Natural Earth data through the world-atlas package. The onboarding demo keeps the previous stylesheet (assets/css/demo-legacy.css).
