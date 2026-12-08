@@ -11,7 +11,7 @@ import { readFileSync as _rf } from 'node:fs';
 import { fileURLToPath as _fu } from 'node:url';
 const _root = _fu(new URL('..', import.meta.url));
 const _h = (f) => createHash('sha1').update(_rf(_root + f)).digest('hex').slice(0, 8);
-const ASSET_V = { css: _h('assets/css/site.css'), js: _h('assets/js/site.js') }; // cache-busting for GitHub Pages
+const ASSET_V = { css: _h('assets/css/site.css'), js: _h('assets/js/site.js') }; // fonts.css gets its hash after buildFonts() writes it // cache-busting for GitHub Pages
 import { buildMapSvg } from './map.mjs';
 
 const require = createRequire(import.meta.url);
@@ -125,7 +125,7 @@ ${INDEXABLE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonic
 ${extra}<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/archivo-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${root}assets/css/fonts.css">
+<link rel="stylesheet" href="${root}assets/css/fonts.css?v=${ASSET_V.fonts}">
 <link rel="stylesheet" href="${root}assets/css/site.css?v=${ASSET_V.css}">
 <script src="${root}assets/js/site.js?v=${ASSET_V.js}" defer></script>
 </head>`;
@@ -422,6 +422,7 @@ ${tabbar(c, e, { homeHref: '', workHref: 'work/', current: 'home' })}
 }
 
 buildFonts();
+ASSET_V.fonts = _h('assets/css/fonts.css');
 writeFileSync(join(ROOT, 'index.html'), page(content.en));
 mkdirSync(join(ROOT, 'pt'), { recursive: true });
 writeFileSync(join(ROOT, 'pt/index.html'), page(content.pt));
